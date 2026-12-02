@@ -1274,6 +1274,7 @@ Pathaan"></textarea>
 <div class="settings-group cv-set-card" id="cvSetLook"><h4>🎨 Appearance</h4>
 <div class="setting-row"><span>Dark Mode</span><div class="toggle on" id="darkToggle" role="switch" tabindex="0"></div></div>
 <div class="setting-row"><span>Naya design (v2)</span><div class="toggle on" id="designToggle" role="switch" tabindex="0" aria-checked="true" aria-label="Naya design"></div></div>
+<div class="setting-row"><span>Start page (app khulte hi)</span><select id="cvStartPage" aria-label="Start page" style="padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--border);color:var(--text);font-size:.8rem;outline:none"><option value="tracker">My Tracker</option><option value="home">Home</option></select></div>
 <p style="font-size:.72rem;color:var(--muted);line-height:1.45;margin-top:10px">Naya design pasand na aaye to ise off kar dein — purana layout turant wapas aa jaayega. Aapka data, tracker aur cloud sync par koi asar nahi padta.</p>
 </div>
 <div class="settings-group cv-set-card" id="cvSetTools"><h4>🧰 Tools &amp; Apps</h4>
@@ -1295,7 +1296,7 @@ Pathaan"></textarea>
 <button class="btn btn-danger btn-sm" onclick="clearManualTVSchedule()">🗑 Clear</button>
 </div>
 <p id="tvManualStatus" style="font-size:.8rem;color:var(--muted)"></p>
-<div class="setting-row" style="margin-top:8px"><span class="cv-ver">CineVerse v25 · aapka data sirf aapke device aur aapke cloud account mein</span></div>
+<div class="setting-row" style="margin-top:8px"><span class="cv-ver">CineVerse v26 · aapka data sirf aapke device aur aapke cloud account mein</span></div>
 </div>
 </main>
 <div class="modal-overlay" id="movieModal">
@@ -1978,7 +1979,9 @@ for(const r of library.filter(x=>x.title===BAD).slice(0,60)){try{const f=await l
 for(const r of trackerMovies.filter(x=>x.name===BAD&&(x.tmdbId||x.catalogId)).slice(0,60)){try{const f=await look(r.catalogId,r.tmdbId);if(f&&!trackerMovies.some(t=>t!==r&&t.name.toLowerCase()===f.title.toLowerCase())){r.name=f.title;if(f.poster&&!r.poster)r.poster=f.poster;if(f.year&&!r.year)r.year=f.year;trk++}}catch(e){}}
 if(lib)saveLibrary();if(trk)saveTracker();if(lib||trk){if(currentPage==='tracker')renderTracker();if(currentPage==='watchlist')renderWatchlist()}}
 
-function init(){loadLibrary();loadTracker();loadCatalog();applyTheme();initEvents();ctInit();renderHome();updateTrackerStats();if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})};try{const cvPersist=()=>{try{if(!(navigator.storage&&navigator.storage.persist))return;navigator.storage.persisted().then(p=>{if(p)return;navigator.storage.persist().then(ok=>{if(ok&&!localStorage.getItem('cv_persist_done')){localStorage.setItem('cv_persist_done','1');if(typeof showToast==='function')showToast('Data protection ON — browser ise apne aap delete nahi karega')}}).catch(()=>{})}).catch(()=>{})}catch(e){}};cvPersist();document.addEventListener('click',cvPersist,{once:true})}catch(e){}}
+function init(){loadLibrary();loadTracker();loadCatalog();applyTheme();initEvents();ctInit();renderHome();updateTrackerStats();
+try{var _sp=(localStorage.getItem('cv_start_page_v1')||'tracker');if(_sp!=='home'&&document.getElementById('page-'+_sp)&&!location.hash)nav(_sp)}catch(e){}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})};try{const cvPersist=()=>{try{if(!(navigator.storage&&navigator.storage.persist))return;navigator.storage.persisted().then(p=>{if(p)return;navigator.storage.persist().then(ok=>{if(ok&&!localStorage.getItem('cv_persist_done')){localStorage.setItem('cv_persist_done','1');if(typeof showToast==='function')showToast('Data protection ON — browser ise apne aap delete nahi karega')}}).catch(()=>{})}).catch(()=>{})}catch(e){}};cvPersist();document.addEventListener('click',cvPersist,{once:true})}catch(e){}}
 document.addEventListener('DOMContentLoaded',init);
 </script>
 
@@ -4175,5 +4178,23 @@ html[data-design] .cv-set-card>h4{font-size:var(--fs-md);text-transform:none;let
 })();
 </script>
 
+<script>
+/* ===== Start page: app khulte hi My Tracker (ya Home) ===== */
+(function(){
+  var K='cv_start_page_v1';
+  function get(){try{var v=localStorage.getItem(K);return v==='home'?'home':'tracker'}catch(e){return 'tracker'}}
+  function set(v){try{localStorage.setItem(K,v)}catch(e){}}
+  window.cvStartPage=get;
+  function paint(){var sel=document.getElementById('cvStartPage');if(sel)sel.value=get()}
+  document.addEventListener('DOMContentLoaded',function(){
+    paint();
+    var sel=document.getElementById('cvStartPage');
+    if(sel)sel.addEventListener('change',function(){
+      var v=this.value==='home'?'home':'tracker';set(v);paint();
+      try{showToast(v==='home'?'Ab app khulte hi Home khulega':'Ab app khulte hi My Tracker khulega',2600)}catch(e){}
+    });
+  });
+})();
+</script>
 </body>
 </html>
