@@ -951,6 +951,31 @@ html[data-design="v2"] .cv-tool .sb{font-size:.58rem;color:var(--muted);line-hei
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 html[data-design="v2"] .cv-tool .ic{color:#fff}
 </style>
+<style id="perf">
+/* ===== Smoothness: sasta scroll, kam blur, offscreen skip ===== */
+html[data-design="v2"] body{background-attachment:scroll!important}
+html[data-design="v2"] #homeSections>section{content-visibility:auto;contain-intrinsic-size:auto 320px}
+html[data-design="v2"] .m-card,html[data-design="v2"] .list-card,html[data-design="v2"] .ct-card{contain:layout paint style}
+html[data-design="v2"] .h-scroll,html[data-design="v2"] .cv-tools,html[data-design="v2"] .ct-rail{overscroll-behavior-x:contain}
+/* blur sirf jahan zaroori (header/nav/sheet) - cards aur chips par solid */
+html[data-design="v2"] .hero-meta span,
+html[data-design="v2"] .m-card .badge,
+html[data-design="v2"] .ct-rate,
+html[data-design="v2"] .smart-card,
+html[data-design="v2"] .chip,
+html[data-design="v2"] .btn-secondary,
+html[data-design="v2"] .cv-rem,
+html[data-design="v2"] .cv-tool,
+html[data-design="v2"] .toast{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-design="v2"] .hero-eyebrow{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* cards par shadow halki (kai layers = scroll par repaint) */
+html[data-design="v2"] .m-card{box-shadow:0 8px 20px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.04)}
+html[data-design="v2"] .m-card:hover{box-shadow:0 16px 34px rgba(0,0,0,.46),0 0 0 1px rgba(242,199,119,.2)}
+/* grid ka "aur dikhao" */
+html[data-design="v2"] .cv-more{grid-column:1/-1;text-align:center;padding:14px 0 4px}
+.cv-more{grid-column:1/-1;text-align:center;padding:14px 0 4px}
+@media(prefers-reduced-motion:reduce){html[data-design="v2"] .m-card{animation:none!important}}
+</style>
 </head>
 <body>
 <div class="offline-banner" id="offlineBanner">📡 Offline — local tracking works</div>
@@ -1296,7 +1321,7 @@ Pathaan"></textarea>
 <button class="btn btn-danger btn-sm" onclick="clearManualTVSchedule()">🗑 Clear</button>
 </div>
 <p id="tvManualStatus" style="font-size:.8rem;color:var(--muted)"></p>
-<div class="setting-row" style="margin-top:8px"><span class="cv-ver">CineVerse v26 · aapka data sirf aapke device aur aapke cloud account mein</span></div>
+<div class="setting-row" style="margin-top:8px"><span class="cv-ver">CineVerse v27 · aapka data sirf aapke device aur aapke cloud account mein</span></div>
 </div>
 </main>
 <div class="modal-overlay" id="movieModal">
@@ -1465,6 +1490,42 @@ async function searchTmdb(query,signal){if(!apiKey||!query)return{movies:[],peop
 async function syncLiveMovies(){if(!apiKey){showToast('🔑 TMDB key Settings mein add karein, phir sync hoga',3500);return}const st=$('apiStatus');if(st){st.textContent='🔄 Syncing…';st.style.color='var(--ok)'}showToast('🔄 Syncing…',4000);try{const results=[];const pull=async(path,params)=>{try{const d=await tmdbFetch(path,params);if(d?.results)results.push(...d.results)}catch(e){}};for(let p=1;p<=3;p++)await pull('/discover/movie',{with_original_language:'hi',region:'IN',sort_by:'popularity.desc',page:p,include_adult:'false'});await pull('/movie/now_playing',{region:'IN',page:1});await pull('/movie/upcoming',{region:'IN',page:1});if(!results.length)throw new Error('0 results');const byId=new Map();results.forEach(x=>{if(x?.id)byId.set(x.id,x)});const incoming=[...byId.values()].map(mapTmdbMovie);const liveTitles=new Set(incoming.map(m=>(m.title||'').toLowerCase()));const keep=DEMO_MOVIES.filter(d=>!liveTitles.has((d.title||'').toLowerCase()));catalog=[...incoming,...keep];catalog.sort((a,b)=>(b.popularity||0)-(a.popularity||0));localStorage.setItem(STORAGE.liveMovies,JSON.stringify(catalog));showToast('✅ '+incoming.length+' movies loaded');if(st)st.textContent='✅ '+incoming.length+' movies (total '+catalog.length+')';if(currentPage==='home')renderHome();if(currentPage==='movies')renderAllMovies();if(currentPage==='bollywood')renderBollywood()}catch(e){showToast('❌ '+ (e.message||e));if(st){st.textContent='❌ '+(e.message||e);st.style.color='var(--warn)'}}}
 function nav(page){currentPage=page;$$('.page').forEach(p=>p.classList.remove('active'));const el=$('page-'+page);if(el)el.classList.add('active');$$('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===page));window.scrollTo(0,0);const map={home:renderHome,search:()=>{},movies:renderAllMovies,bollywood:renderBollywood,free:renderFree,upcoming:renderUpcoming,tv:renderTV,actors:renderActors,watchlist:renderWatchlist,favorites:renderFavorites,tracker:renderTracker,calendar:renderCalendar,timeline:renderTimeline,profile:renderProfile,settings:renderSettings,lists:()=>{if(typeof cvRenderLists==='function')cvRenderLists()}};if(map[page])map[page]()}
 function createMovieCard(m){const lib=getLibEntry(m.id)||getLibEntry(m.tmdbId);const poster=m.poster?`<img class="poster" src="${escapeHtml(m.poster)}" alt="" width="200" height="300" loading="lazy" decoding="async" onerror="this.parentElement.innerHTML='<div class=poster-ph>🎬</div>'"/>`:'<div class="poster-ph">🎬</div>';let badges='';if(m.isFree)badges+='<span class="badge free">FREE</span>';if(lib?.watched)badges+='<span class="badge watched">✓</span>';const rating=m.rating?'★ '+m.rating:'';const year=m.year||yearOf(m.releaseDate)||'';return`<div class="m-card" data-id="${escapeHtml(String(m.id))}" role="button" tabindex="0" aria-label="${escapeHtml((m.title||'Movie')+(year?' ('+year+')':''))}"><div class="poster-wrap">${poster}${badges}</div><div class="info"><div class="title">${escapeHtml(m.title)}</div><div class="meta"><span>${escapeHtml(year)}</span>${rating?`<span class="rate">${escapeHtml(rating)}</span>`:''}</div></div></div>`}
+/* Bade grids: pehle 48 cards, scroll par aage (phone par smooth scroll) */
+var CV_CHUNK=48;
+function cvChunkedGrid(grid,list){
+  if(!grid)return;
+  list=list||[];grid._all=list;grid._n=0;
+  if(grid._io){grid._io.disconnect();grid._io=null}
+  grid.innerHTML='';
+  if(!list.length){grid.innerHTML='<div class="empty-state"><div class="icon">🎞️</div><p>Is filter mein koi movie nahi</p></div>';return}
+  var more=document.createElement('div');
+  more.className='cv-more';
+  more.innerHTML='<button type="button" class="btn btn-secondary btn-sm">Aur dikhao</button>';
+  more.addEventListener('click',function(){cvGrowGrid(grid)});
+  grid.appendChild(more);
+  cvGrowGrid(grid);
+  if('IntersectionObserver' in window){
+    grid._io=new IntersectionObserver(function(es){
+      for(var i=0;i<es.length;i++){if(es[i].isIntersecting){cvGrowGrid(grid);break}}
+    },{rootMargin:'500px 0px'});
+    grid._io.observe(more);
+  }
+}
+function cvGrowGrid(grid){
+  var list=grid._all||[],n=grid._n||0;
+  var slice=list.slice(n,n+CV_CHUNK);
+  if(!slice.length){if(grid._io){grid._io.disconnect();grid._io=null}var m=grid.querySelector('.cv-more');if(m)m.remove();return}
+  var tmp=document.createElement('div');
+  tmp.innerHTML=slice.map(createMovieCard).join('');
+  var frag=document.createDocumentFragment();
+  while(tmp.firstChild)frag.appendChild(tmp.firstChild);
+  var more=grid.querySelector('.cv-more');
+  if(more)grid.insertBefore(frag,more);else grid.appendChild(frag);
+  grid._n=n+slice.length;
+  if(grid._n>=list.length){if(grid._io){grid._io.disconnect();grid._io=null}if(more)more.remove()}
+  bindCardEvents(grid);
+}
+
 function bindCardEvents(container){if(!container)return;container.querySelectorAll('.m-card').forEach(card=>{if(card.dataset.bound)return;card.dataset.bound='1';card.addEventListener('click',()=>openMovieModal(card.dataset.id));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openMovieModal(card.dataset.id)}})})}
 
 function renderHome(){const hero=$('heroSection');if(hero){try{cvRenderHero(hero)}catch(e){console.warn(e)}}
@@ -1497,7 +1558,7 @@ function closeMovieModal(){$('movieModal').classList.remove('open');document.que
 function handleModalAction(m,act,btn){if(!m||!m.title||m.title==='Loading…'){showToast('⏳ Movie details abhi load nahi hui, thodi der baad try karein');return}if(act==='watchlist'){const e=getLibEntry(m.id);const next=!(e&&e.inWatchlist);upsertLib(m.id,{title:m.title,poster:m.poster,year:m.year,voteAvg:m.rating,inWatchlist:next,tmdbId:m.tmdbId});showToast(next?'Added':'Removed');cvMsPaint(btn,next)}else if(act==='watched'){const e=getLibEntry(m.id);const next=!(e&&e.watched);upsertLib(m.id,{title:m.title,poster:m.poster,year:m.year,voteAvg:m.rating,watched:next,watchedDate:next?cvLocalDate():null,inWatchlist:e?e.inWatchlist:true,tmdbId:m.tmdbId});showToast(next?'Watched':'Unwatched');cvMsPaint(btn,next)}else if(act==='favorite'){const e=getLibEntry(m.id);const next=!(e&&e.favorite);upsertLib(m.id,{title:m.title,poster:m.poster,year:m.year,voteAvg:m.rating,favorite:next,tmdbId:m.tmdbId});showToast(next?'Favorited':'Unfavorited');cvMsPaint(btn,next)}else if(act==='rate'){openRateSheet(m)}else if(act==='tracker'){ctAddFromModal(m)}else if(act==='share'){cvShareMovie(m)}else if(act==='trailer'){cvTrailer(m)}else if(act==='list'){cvListPicker(m)}else if(act==='ics'){cvDownloadIcs(m.title,m.releaseDate)}}
 function openRateSheet(m){const e=getLibEntry(m.id)||{};let rating=e.myRating||0;document.getElementById('cvRateSheet')?.remove();const sheet=document.createElement('div');sheet.id='cvRateSheet';sheet.style.cssText='position:fixed;inset:0;z-index:1010;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center';sheet.innerHTML=`<div style="background:var(--bg2);border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));width:100%;max-width:560px;max-height:92dvh;overflow-y:auto"><h3 style="margin-bottom:8px">Rate & Notes</h3><p style="color:var(--muted);margin-bottom:12px">${escapeHtml(m.title)}</p><div id="starRow" style="display:flex;gap:6px;justify-content:center;margin:12px 0">${[1,2,3,4,5].map(i=>`<button data-r="${i}" style="font-size:1.8rem;background:none;border:none;cursor:pointer;opacity:${i<=rating?1:.35}">⭐</button>`).join('')}</div><textarea id="notesInput" placeholder="Notes…" style="width:100%;min-height:70px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:12px">${escapeHtml(e.notes||'')}</textarea><div style="display:flex;gap:10px"><button class="btn btn-secondary" id="rateCancel" style="flex:1">Cancel</button><button class="btn btn-primary" id="rateSave" style="flex:1">Save</button></div></div>`;document.body.appendChild(sheet);sheet.querySelectorAll('#starRow button').forEach(b=>{b.onclick=()=>{rating=+b.dataset.r;sheet.querySelectorAll('#starRow button').forEach(x=>x.style.opacity=+x.dataset.r<=rating?1:.35)}});sheet.querySelector('#rateCancel').onclick=()=>sheet.remove();sheet.querySelector('#rateSave').onclick=()=>{upsertLib(m.id,{title:m.title,poster:m.poster,year:m.year,voteAvg:m.rating,myRating:rating,notes:sheet.querySelector('#notesInput').value.trim(),tmdbId:m.tmdbId});sheet.remove();showToast('Saved');openMovieModal(m.id)};sheet.onclick=e=>{if(e.target===sheet)sheet.remove()}}
 async function openPerson(id){if(!apiKey){showToast('TMDB key needed');nav('settings');return}nav('actors');const section=$('actorMoviesSection'),grid=$('actorMoviesGrid'),title=$('actorMoviesTitle');section.classList.remove('hidden');title.textContent='Loading…';grid.innerHTML=(typeof cvSkelGrid==='function'?cvSkelGrid(6,true):'<div class="empty-state">🔄</div>');try{const p=await tmdbFetch('/person/'+id,{append_to_response:'combined_credits'});title.textContent=p.name+' — Filmography';const movies=(p.combined_credits?.cast||[]).filter(x=>x.media_type==='movie').slice(0,40).map(mapTmdbMovie);grid.innerHTML=movies.length?movies.map(createMovieCard).join(''):'<div class="empty-state"><div class="icon">🎞️</div><p>Is filter mein koi movie nahi</p></div>';bindCardEvents(grid);showToast(p.name)}catch(e){title.textContent='Error';grid.innerHTML='<div class="empty-state"><div class="icon">⚠️</div><p>Load nahi ho paya — internet check karke dobara try karein.</p></div>'}}
-function renderAllMovies(){const sort=$('moviesSort')?.value||'popularity';let list=[...catalog];const ag=document.querySelector('#page-movies .chip.active')?.dataset.genre;if(ag&&ag!=='all')list=list.filter(m=>(m.genres||[]).some(g=>g.toLowerCase()===ag.toLowerCase()));if(sort==='newest')list.sort((a,b)=>(b.year||0)-(a.year||0));else if(sort==='oldest')list.sort((a,b)=>(a.year||0)-(b.year||0));else if(sort==='rating-high')list.sort((a,b)=>(b.rating||0)-(a.rating||0));else if(sort==='rating-low')list.sort((a,b)=>(a.rating||0)-(b.rating||0));else list.sort((a,b)=>(b.popularity||0)-(a.popularity||0));const grid=$('allMoviesGrid');grid.innerHTML=list.length?list.map(createMovieCard).join(''):'<div class="empty-state"><div class="icon">🎞️</div><p>Is filter mein koi movie nahi</p></div>';bindCardEvents(grid)}
+function renderAllMovies(){const sort=$('moviesSort')?.value||'popularity';let list=[...catalog];const ag=document.querySelector('#page-movies .chip.active')?.dataset.genre;if(ag&&ag!=='all')list=list.filter(m=>(m.genres||[]).some(g=>g.toLowerCase()===ag.toLowerCase()));if(sort==='newest')list.sort((a,b)=>(b.year||0)-(a.year||0));else if(sort==='oldest')list.sort((a,b)=>(a.year||0)-(b.year||0));else if(sort==='rating-high')list.sort((a,b)=>(b.rating||0)-(a.rating||0));else if(sort==='rating-low')list.sort((a,b)=>(a.rating||0)-(b.rating||0));else list.sort((a,b)=>(b.popularity||0)-(a.popularity||0));const grid=$('allMoviesGrid');cvChunkedGrid(grid,list)}
 function renderBollywood(){const list=catalog.filter(m=>m&&(m.original_language==='hi'||m.language==='hi'||m.language==='Hindi'));$('bollywoodCount').textContent=list.length+' movies';const grid=$('bollywoodGrid');grid.innerHTML=list.length?list.map(createMovieCard).join(''):'<div class="empty-state"><div class="icon">🇮🇳</div><p>Abhi koi Hindi movie nahi — Settings mein TMDB key daal kar sync karein.</p></div>';bindCardEvents(grid)}
 function renderFree(){const list=catalog.filter(m=>m.isFree||(m.platforms||[]).some(p=>p.status==='free'));const grid=$('freeGrid');grid.innerHTML=list.length?list.map(createMovieCard).join(''):'<div class="empty-state"><div class="icon">🆓</div><p>No free movies. Sync TMDB.</p></div>';bindCardEvents(grid)}
 function renderUpcoming(){const now=cvLocalDate();let list=catalog.filter(m=>m.releaseDate&&m.releaseDate>now);if(!list.length)list=catalog.filter(m=>(m.year||0)>=new Date().getFullYear()).slice(0,20);const grid=$('upcomingGrid');grid.innerHTML=list.length?list.map(createMovieCard).join(''):'<div class="empty-state"><div class="icon">🔮</div><p>Abhi koi upcoming movie nahi.</p><p style="font-size:.8rem">Settings mein TMDB key add karke sync karein — nayi releases yahan dikhengi.</p></div>';bindCardEvents(grid)}
@@ -1979,8 +2040,11 @@ for(const r of library.filter(x=>x.title===BAD).slice(0,60)){try{const f=await l
 for(const r of trackerMovies.filter(x=>x.name===BAD&&(x.tmdbId||x.catalogId)).slice(0,60)){try{const f=await look(r.catalogId,r.tmdbId);if(f&&!trackerMovies.some(t=>t!==r&&t.name.toLowerCase()===f.title.toLowerCase())){r.name=f.title;if(f.poster&&!r.poster)r.poster=f.poster;if(f.year&&!r.year)r.year=f.year;trk++}}catch(e){}}
 if(lib)saveLibrary();if(trk)saveTracker();if(lib||trk){if(currentPage==='tracker')renderTracker();if(currentPage==='watchlist')renderWatchlist()}}
 
-function init(){loadLibrary();loadTracker();loadCatalog();applyTheme();initEvents();ctInit();renderHome();updateTrackerStats();
-try{var _sp=(localStorage.getItem('cv_start_page_v1')||'tracker');if(_sp!=='home'&&document.getElementById('page-'+_sp)&&!location.hash)nav(_sp)}catch(e){}
+function init(){loadLibrary();loadTracker();loadCatalog();applyTheme();initEvents();ctInit();
+/* start page home na ho to Home ka poora render skip - seedha tracker khulta hai (tez open) */
+try{var _sp=(localStorage.getItem('cv_start_page_v1')||'tracker'),_h=(location.hash||'').replace('#','');
+if(_sp!=='home'&&!_h&&document.getElementById('page-'+_sp))nav(_sp);else renderHome()}catch(e){try{renderHome()}catch(x){}}
+updateTrackerStats();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})};try{const cvPersist=()=>{try{if(!(navigator.storage&&navigator.storage.persist))return;navigator.storage.persisted().then(p=>{if(p)return;navigator.storage.persist().then(ok=>{if(ok&&!localStorage.getItem('cv_persist_done')){localStorage.setItem('cv_persist_done','1');if(typeof showToast==='function')showToast('Data protection ON — browser ise apne aap delete nahi karega')}}).catch(()=>{})}).catch(()=>{})}catch(e){}};cvPersist();document.addEventListener('click',cvPersist,{once:true})}catch(e){}}
 document.addEventListener('DOMContentLoaded',init);
 </script>
@@ -3060,7 +3124,7 @@ document.addEventListener('DOMContentLoaded',init);
       if(!recs.length)return '';
       var cards=recs.map(function(m){
         var lib=(typeof getLibEntry==='function')?getLibEntry(m.id):null;
-        var poster=m.poster?'<img class="poster" src="'+escapeHtml(m.poster)+'" alt="" loading="lazy"/>':'<div class="poster-ph">🎬</div>';
+        var poster=m.poster?'<img class="poster" src="'+escapeHtml(m.poster)+'" alt="" width="200" height="300" loading="lazy" decoding="async"/>':'<div class="poster-ph">🎬</div>';
         return '<div class="m-card" data-rec="'+escapeHtml(String(m.id))+'"><div class="poster-wrap">'+poster+'</div>'+
           '<div class="info"><div class="title">'+escapeHtml(m.title||m.name||'')+'</div>'+
           '<div class="meta"><span>'+(m.year||'')+'</span>'+(m.rating?'<span class="rate">★ '+m.rating+'</span>':'')+'</div></div></div>';
@@ -3171,7 +3235,9 @@ document.addEventListener('DOMContentLoaded',init);
   function boot(){
     window.cvStreakTick();
     try{
-      if(typeof renderHome==='function'&&document.getElementById('page-home'))renderHome();
+      /* start page home na ho to Home ka render abhi mat karo - tracker khulte hi tez */
+      var _sp=(localStorage.getItem('cv_start_page_v1')||'tracker');
+      if(_sp==='home'&&typeof renderHome==='function'&&document.getElementById('page-home'))renderHome();
     }catch(e){}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else setTimeout(boot,0);
