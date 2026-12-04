@@ -976,6 +976,15 @@ html[data-design="v2"] .cv-more{grid-column:1/-1;text-align:center;padding:14px 
 .cv-more{grid-column:1/-1;text-align:center;padding:14px 0 4px}
 @media(prefers-reduced-motion:reduce){html[data-design="v2"] .m-card{animation:none!important}}
 </style>
+<style id="castCss">
+.ct-castbar{display:flex;gap:8px;align-items:flex-start;margin:10px 0 4px;flex-wrap:wrap}
+.ct-castlbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding-top:6px}
+.ct-castchips{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0}
+.ct-castchip{padding:6px 11px;border-radius:99px;font-size:.78rem;font-weight:600;
+  background:var(--card);border:1px solid var(--border);color:var(--text2);transition:background .15s,border-color .15s,color .15s}
+.ct-castchip:hover,.ct-castchip:active{background:var(--accent-soft);border-color:var(--accent);color:var(--text)}
+html[data-design="v2"] .ct-castchip:hover{border-color:rgba(242,199,119,.45);color:#fff}
+</style>
 </head>
 <body>
 <div class="offline-banner" id="offlineBanner">📡 Offline — local tracking works</div>
@@ -1190,7 +1199,7 @@ Pathaan"></textarea>
 <button type="button" class="chip active" data-f="all">All</button><button type="button" class="chip" data-f="watchlist">Watchlist</button><button type="button" class="chip" data-f="watching">Watching</button><button type="button" class="chip" data-f="watched">Watched</button><button type="button" class="chip" data-f="onhold">On Hold</button><button type="button" class="chip" data-f="dropped">Dropped</button><button type="button" class="chip" data-f="favorite">★ Favorites</button><button type="button" class="chip" data-f="movie">Movies</button><button type="button" class="chip" data-f="series">Series</button>
 </div>
 <button type="button" class="btn btn-ghost btn-sm ct-selbtn" data-a="selmode" id="ctSelBtn" aria-pressed="false">☑️ Select</button>
-<div class="ct-selects"><select id="trackerSort" aria-label="Sort by"><option value="az">Title A–Z</option><option value="za">Title Z–A</option><option value="newest">Recently Added</option><option value="oldest">Oldest Added</option><option value="yearDesc">Year: Newest</option><option value="yearAsc">Year: Oldest</option><option value="ratingDesc">Highest Rated</option><option value="ratingAsc">Lowest Rated</option><option value="watched">Recently Watched</option></select><select id="ctGenre" aria-label="Filter by genre" hidden></select><select id="ctYear" aria-label="Filter by year" hidden></select></div>
+<div class="ct-selects"><select id="trackerSort" aria-label="Sort by"><option value="az">Title A–Z</option><option value="za">Title Z–A</option><option value="newest">Recently Added</option><option value="oldest">Oldest Added</option><option value="yearDesc">Year: Newest</option><option value="yearAsc">Year: Oldest</option><option value="ratingDesc">Highest Rated</option><option value="ratingAsc">Lowest Rated</option><option value="watched">Recently Watched</option></select><select id="ctGenre" aria-label="Filter by genre" hidden></select><select id="ctYear" aria-label="Filter by year" hidden></select><select id="ctActor" aria-label="Filter by actor" hidden></select></div>
 <div class="ct-count" id="ctCount" aria-live="polite"></div>
 </div>
 <div id="trackerList" class="ct-grid"></div>
@@ -1321,7 +1330,7 @@ Pathaan"></textarea>
 <button class="btn btn-danger btn-sm" onclick="clearManualTVSchedule()">🗑 Clear</button>
 </div>
 <p id="tvManualStatus" style="font-size:.8rem;color:var(--muted)"></p>
-<div class="setting-row" style="margin-top:8px"><span class="cv-ver">CineVerse v27 · aapka data sirf aapke device aur aapke cloud account mein</span></div>
+<div class="setting-row" style="margin-top:8px"><span class="cv-ver">CineVerse v29 · aapka data sirf aapke device aur aapke cloud account mein</span></div>
 </div>
 </main>
 <div class="modal-overlay" id="movieModal">
@@ -1352,6 +1361,7 @@ Pathaan"></textarea>
 <div class="ct-f2"><div class="ct-f"><label for="ctf-type">Type</label><select id="ctf-type"></select></div><div class="ct-f"><label for="ctf-status">Status</label><select id="ctf-status"></select></div></div>
 <div class="ct-f2"><div class="ct-f"><label for="ctf-year">Release year</label><input id="ctf-year" inputmode="numeric" maxlength="4" placeholder="e.g. 2014"/></div><div class="ct-f"><label for="ctf-myRating">My rating</label><select id="ctf-myRating"></select></div></div>
 <div class="ct-f"><label for="ctf-release">Release date (optional — release reminder ke liye)</label><input id="ctf-release" type="date"/></div>
+<div class="ct-f"><label for="ctf-actors">Main actor / cast (comma separated)</label><input id="ctf-actors" placeholder="jaise: Aamir Khan, Kajol" maxlength="200" enterkeyhint="next"/></div>
 <div class="ct-f"><label for="ctf-poster">Poster image link (optional)</label><input id="ctf-poster" type="url" inputmode="url" placeholder="https://…"/></div>
 <label class="ct-chk"><input type="checkbox" id="ctf-favorite"/> Add to favorites</label>
 <details class="ct-more" id="ctMore"><summary>More details (all optional)</summary><div class="ct-more-in">
@@ -1834,7 +1844,7 @@ tvOrgRender()}
 const CT_PREFS_KEY='cv_tracker_prefs_v1',CT_TYPES=['Movie','Series','Anime','Documentary','Other'];
 const CT_STATUS={watchlist:{l:'Watchlist',i:'🕒'},watching:{l:'Watching',i:'▶️'},watched:{l:'Watched',i:'✅'},onhold:{l:'On Hold',i:'⏸️'},dropped:{l:'Dropped',i:'🚫'}};
 const CT_COL=new Intl.Collator(undefined,{sensitivity:'base'}),CT_FEAT_KEY='cv_tracker_featured_v1',CT_PAGE=36;
-let ctLimit=CT_PAGE,ctGenre='',ctYear='',ctEditId=null,ctBound=false,ctDetailId=null,ctFocus=null,ctT=0;
+let ctLimit=CT_PAGE,ctGenre='',ctYear='',ctActor='',ctEditId=null,ctBound=false,ctDetailId=null,ctFocus=null,ctT=0;
 const ctE=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ctMs=v=>{if(!v)return 0;if(typeof v==='number')return isFinite(v)?v:0;const t=Date.parse(v);return isNaN(t)?0:t};
 const ctSt=m=>CT_STATUS[m&&m.status]?m.status:(m&&m.watched?'watched':'watchlist');
@@ -1848,16 +1858,17 @@ const ctHue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;re
 const ctIsSer=m=>ctTy(m)==='Series'||ctTy(m)==='Anime';
 /* Safe defaults when reading: unknown/legacy fields are preserved, missing new fields get defaults */
 function ctNormalize(m){const st=CT_STATUS[m.status]?m.status:(m.watched?'watched':'watchlist');
-return Object.assign({},m,{id:m.id||genId(),name:String(m.name||m.title||'Untitled'),status:st,watched:st==='watched',favorite:!!m.favorite,addedAt:ctMs(m.addedAt)||Date.now(),watchedAt:st==='watched'?(ctMs(m.watchedAt)||null):null,catalogId:m.catalogId||null,tmdbId:m.tmdbId||null,poster:m.poster||'',backdrop:m.backdrop||'',year:m.year||null,rating:Number(m.rating)||0,genres:Array.isArray(m.genres)?m.genres.map(String):[],actors:Array.isArray(m.actors)?m.actors:[],description:m.description||'',language:m.language||'',runtime:Number(m.runtime)||0,type:ctTy(m),myRating:ctNum(m.myRating,0,10),notes:String(m.notes||''),platform:String(m.platform||''),season:ctNum(m.season,0,9999),episode:ctNum(m.episode,0,9999),progressMin:ctNum(m.progressMin,0,100000),releaseDate:String(m.releaseDate||'')})}
+return Object.assign({},m,{id:m.id||genId(),name:String(m.name||m.title||'Untitled'),status:st,watched:st==='watched',favorite:!!m.favorite,addedAt:ctMs(m.addedAt)||Date.now(),watchedAt:st==='watched'?(ctMs(m.watchedAt)||null):null,catalogId:m.catalogId||null,tmdbId:m.tmdbId||null,poster:m.poster||'',backdrop:m.backdrop||'',year:m.year||null,rating:Number(m.rating)||0,genres:Array.isArray(m.genres)?m.genres.map(String):[],actors:(Array.isArray(m.actors)?m.actors:[]).map(a=>a&&typeof a==='object'?{name:String(a.name||'').trim(),character:String(a.character||'')}:{name:String(a||'').trim(),character:''}).filter(a=>a.name),description:m.description||'',language:m.language||'',runtime:Number(m.runtime)||0,type:ctTy(m),myRating:ctNum(m.myRating,0,10),notes:String(m.notes||''),platform:String(m.platform||''),season:ctNum(m.season,0,9999),episode:ctNum(m.episode,0,9999),progressMin:ctNum(m.progressMin,0,100000),releaseDate:String(m.releaseDate||'')})}
 function ctSetStatus(m,s,quiet){if(typeof cvHaptic==='function')cvHaptic(12);if(!CT_STATUS[s])return;m.status=s;m.watched=s==='watched';if(s==='watched'){if(!m.watchedAt)m.watchedAt=Date.now()}else m.watchedAt=null;m.updatedAt=Date.now();if(!quiet){saveTracker();renderTracker();ctRefreshDetail(m.id);showToast(CT_STATUS[s].i+' '+m.name+' → '+CT_STATUS[s].l)}}
-function ctLoadPrefs(){try{const p=JSON.parse(localStorage.getItem(CT_PREFS_KEY)||'{}');const F=['all','watchlist','watching','watched','onhold','dropped','favorite','movie','series'],S=['az','za','newest','oldest','yearDesc','yearAsc','ratingDesc','ratingAsc','watched'];if(F.includes(p.f))trackerFilter=p.f;if(S.includes(p.s))trackerSort=p.s;ctGenre=typeof p.g==='string'?p.g:'';ctYear=typeof p.y==='string'?p.y:''}catch(e){}}
-function ctSavePrefs(){try{localStorage.setItem(CT_PREFS_KEY,JSON.stringify({f:trackerFilter,s:trackerSort,g:ctGenre,y:ctYear}))}catch(e){}}
+function ctLoadPrefs(){try{const p=JSON.parse(localStorage.getItem(CT_PREFS_KEY)||'{}');const F=['all','watchlist','watching','watched','onhold','dropped','favorite','movie','series'],S=['az','za','newest','oldest','yearDesc','yearAsc','ratingDesc','ratingAsc','watched'];if(F.includes(p.f))trackerFilter=p.f;if(S.includes(p.s))trackerSort=p.s;ctGenre=typeof p.g==='string'?p.g:'';ctYear=typeof p.y==='string'?p.y:'';ctActor=typeof p.a==='string'?p.a:''}catch(e){}}
+function ctSavePrefs(){try{localStorage.setItem(CT_PREFS_KEY,JSON.stringify({f:trackerFilter,s:trackerSort,g:ctGenre,y:ctYear,a:ctActor}))}catch(e){}}
 /* ---- filtering / sorting ---- */
 function ctVisible(){let l=trackerMovies.slice();const f=trackerFilter;
 if(CT_STATUS[f])l=l.filter(m=>ctSt(m)===f);else if(f==='favorite')l=l.filter(m=>m.favorite);else if(f==='movie')l=l.filter(m=>ctTy(m)==='Movie');else if(f==='series')l=l.filter(ctIsSer);
 if(ctGenre)l=l.filter(m=>(m.genres||[]).includes(ctGenre));if(ctYear)l=l.filter(m=>String(m.year)===ctYear);
+if(ctActor)l=l.filter(m=>(m.actors||[]).some(a=>String((a&&a.name)||a||'')===ctActor));
 const q=String(trackerQuery||'').trim().toLowerCase();
-if(q)l=l.filter(m=>[m.name,m.year,(m.genres||[]).join(' '),m.language,m.platform,m.notes,ctTy(m)].join('\n').toLowerCase().includes(q));
+if(q)l=l.filter(m=>[m.name,m.year,(m.genres||[]).join(' '),(m.actors||[]).map(a=>String((a&&a.name)||a||'')).join(' '),m.language,m.platform,m.notes,ctTy(m)].join('\n').toLowerCase().includes(q));
 const nm=(a,b)=>CT_COL.compare(a.name,b.name);
 const by=(f,d)=>(a,b)=>{const x=f(a),y=f(b);if(!x&&!y)return nm(a,b);if(!x)return 1;if(!y)return-1;return(x-y)*d||nm(a,b)};
 const S={az:nm,za:(a,b)=>nm(b,a),newest:by(m=>m.addedAt,-1),oldest:by(m=>m.addedAt,1),yearDesc:by(m=>Number(m.year)||0,-1),yearAsc:by(m=>Number(m.year)||0,1),ratingDesc:by(m=>m.myRating||0,-1),ratingAsc:by(m=>m.myRating||0,1),watched:by(m=>m.watchedAt||0,-1)};
@@ -1897,7 +1908,9 @@ $$('#ctChips [data-f]').forEach(b=>{const on=b.dataset.f===trackerFilter;b.class
 const gs=[...new Set(trackerMovies.flatMap(m=>m.genres||[]))].sort((a,b)=>a.localeCompare(b)),ys=[...new Set(trackerMovies.map(m=>m.year).filter(Boolean))].sort((a,b)=>b-a).map(String);
 if(ctGenre&&!gs.includes(ctGenre))ctGenre='';if(ctYear&&!ys.includes(ctYear))ctYear='';
 const fill=(id,arr,all,cur)=>{const s=$(id);if(!s)return;const k=arr.join('|');if(s.dataset.k!==k){s.innerHTML=`<option value="">${all}</option>`+arr.map(x=>`<option value="${ctE(x)}">${ctE(x)}</option>`).join('');s.dataset.k=k}s.value=cur;s.hidden=!arr.length};
-fill('ctGenre',gs,'All genres',ctGenre);fill('ctYear',ys,'All years',ctYear);
+const as=[...new Set(trackerMovies.flatMap(m=>(m.actors||[]).map(a=>String((a&&a.name)||a||'')).filter(Boolean)))].sort((a,b)=>a.localeCompare(b));
+if(ctActor&&!as.includes(ctActor))ctActor='';
+fill('ctGenre',gs,'All genres',ctGenre);fill('ctYear',ys,'All years',ctYear);fill('ctActor',as,'All actors',ctActor);
 const so=$('trackerSort');if(so&&so.value!==trackerSort)so.value=trackerSort;
 const q=$('trackerSearch');if(q&&q.value!==trackerQuery&&document.activeElement!==q)q.value=trackerQuery;const cs=$('ctClearSearch');if(cs)cs.hidden=!trackerQuery}
 const ctFiltered=()=>trackerFilter!=='all'||ctGenre||ctYear||String(trackerQuery).trim();
@@ -1911,16 +1924,18 @@ function renderTracker(){trackerMovies=trackerMovies.map(m=>m.status&&m.type?m:c
 function ctShow(id){const o=$(id);o.classList.add('open');o.setAttribute('aria-hidden','false');document.body.classList.add('ct-lock')}
 function ctHide(id){const o=$(id);o.classList.remove('open');o.setAttribute('aria-hidden','true');if(!document.querySelector('.ct-overlay.open')){document.body.classList.remove('ct-lock');if(ctFocus&&ctFocus.isConnected)try{ctFocus.focus()}catch(e){}}}
 function ctDrawDetail(m){const st=ctSt(m),u=ctUrl(m.backdrop)||ctUrl(m.poster),pg=ctProg(m);
+const castNames=(m.actors||[]).map(a=>String((a&&a.name)||a||'')).filter(Boolean).slice(0,8);
 const rows=[['Year',m.year],['Type',ctTy(m)],['Genre',(m.genres||[]).join(', ')],['Language',m.language],['Runtime',m.runtime?ctDur(m.runtime):''],['Platform',m.platform],['Progress',pg?pg+(ctIsSer(m)?'':' (manual)'):''],['Added',ctDate(m.addedAt)],['Watched on',st==='watched'?ctDate(m.watchedAt):'']].filter(r=>r[1]);
 $('ctDetailBody').innerHTML=`<div class="ct-dhead" style="--h:${ctHue(m.name)}">${u?`<img class="ct-hero-bg" src="${ctE(u)}" alt="" referrerpolicy="no-referrer">`:''}<button type="button" class="ct-x" data-d="close" aria-label="Close details">✕</button></div><div class="ct-dbody"><div class="ct-dtop"><div class="ct-dp">${ctPoster(m)}</div><div style="min-width:0"><h2 id="ctDetailTitle">${ctE(m.name)}</h2>${ctChip(m,'st')}</div></div>
-<div class="ct-drate">${m.myRating?`<b>★ ${m.myRating}</b>/10 your rating`:'Not rated yet'}</div>${window.cvEpHtml?cvEpHtml(m).replace(/data-a="ep/g,'data-d="ep'):''}<dl class="ct-dl">${rows.map(r=>`<dt>${r[0]}</dt><dd>${ctE(r[1])}</dd>`).join('')}</dl>
+<div class="ct-drate">${m.myRating?`<b>★ ${m.myRating}</b>/10 your rating`:'Not rated yet'}</div>${window.cvEpHtml?cvEpHtml(m).replace(/data-a="ep/g,'data-d="ep'):''}${castNames.length?`<div class="ct-castbar"><span class="ct-castlbl">Cast</span><div class="ct-castchips">${castNames.map(n=>`<button type="button" class="ct-castchip" data-cast="${ctE(n)}" title="${ctE(n)} ki saari titles dekhein">${ctE(n)}</button>`).join('')}</div></div>`:''}
+<dl class="ct-dl">${rows.map(r=>`<dt>${r[0]}</dt><dd>${ctE(r[1])}</dd>`).join('')}</dl>
 ${m.description?`<h4 class="ct-h4">Overview (saved)</h4><div class="ct-note">${ctE(m.description)}</div>`:''}${m.notes?`<h4 class="ct-h4">My notes &amp; review</h4><div class="ct-note">${ctE(m.notes)}</div>`:''}
 <div class="ct-dact"><select data-d="status" aria-label="Watch status">${Object.keys(CT_STATUS).map(k=>`<option value="${k}"${k===st?' selected':''}>${CT_STATUS[k].l}</option>`).join('')}</select><button type="button" class="btn btn-ghost" data-d="fav" aria-pressed="${!!m.favorite}">${m.favorite?'★ Favorite':'☆ Favorite'}</button><button type="button" class="btn btn-secondary" data-d="edit">✎ Edit</button><button type="button" class="btn btn-danger" data-d="del">🗑 Delete</button></div></div>`}
 function ctOpenDetail(id){const m=trackerMovies.find(x=>x.id===id);if(!m)return;ctDetailId=id;ctFocus=document.activeElement;ctDrawDetail(m);ctShow('ctDetail');$('ctDetail').querySelector('.ct-x').focus({preventScroll:true})}
 function ctRefreshDetail(id){if(ctDetailId===id&&$('ctDetail').classList.contains('open')){const m=trackerMovies.find(x=>x.id===id);if(m)ctDrawDetail(m)}}
 function ctOpenForm(id){const m=id?trackerMovies.find(x=>x.id===id):null;if(id&&!m)return;ctEditId=m?m.id:null;ctFocus=document.activeElement;const r=m||{},set=(k,v)=>{$('ctf-'+k).value=v==null?'':v};
 $('ctFormTitle').textContent=m?'Edit title':'Add movie';set('name',r.name);set('poster',r.poster);set('year',r.year);set('release',r.releaseDate||'');set('type',m?ctTy(r):'Movie');set('status',m?ctSt(r):'watchlist');set('myRating',r.myRating||0);$('ctf-favorite').checked=!!r.favorite;
-set('genres',(r.genres||[]).join(', '));set('language',r.language);set('platform',r.platform);set('runtime',r.runtime||'');set('season',r.season||'');set('episode',r.episode||'');set('progressMin',r.progressMin||'');set('addedAt',ctDay(r.addedAt||Date.now()));set('watchedAt',ctDay(r.watchedAt));set('notes',r.notes);
+set('genres',(r.genres||[]).join(', '));set('actors',(r.actors||[]).map(a=>a&&a.name?a.name:String(a||'')).filter(Boolean).join(', '));set('language',r.language);set('platform',r.platform);set('runtime',r.runtime||'');set('season',r.season||'');set('episode',r.episode||'');set('progressMin',r.progressMin||'');set('addedAt',ctDay(r.addedAt||Date.now()));set('watchedAt',ctDay(r.watchedAt));set('notes',r.notes);
 $('ctMore').open=!!m&&!!(r.genres&&r.genres.length||r.language||r.platform||r.runtime||r.season||r.episode||r.progressMin||r.notes||r.watchedAt);
 $('ctfErr').hidden=true;ctTypeUI();ctShow('ctForm');$('ctf-name').focus({preventScroll:true})}
 function ctTypeUI(){const s=['Series','Anime'].includes($('ctf-type').value);$$('#ctFormEl .ct-ser').forEach(e=>e.hidden=!s);$$('#ctFormEl .ct-mov').forEach(e=>e.hidden=s)}
@@ -1934,7 +1949,12 @@ const pu=g('poster');if(pu&&!ctUrl(pu))err.push('Poster must be a link starting 
 const rl=g('release');rec.releaseDate=(rl&&!isNaN(new Date(rl)))?rl:'';
 rec.type=$('ctf-type').value;rec.status=$('ctf-status').value;if(!CT_TYPES.includes(rec.type)||!CT_STATUS[rec.status])err.push('Choose a valid type and status.');
 rec.myRating=ctNum($('ctf-myRating').value,0,10);rec.favorite=$('ctf-favorite').checked;
-rec.genres=[...new Set(g('genres').split(',').map(x=>x.trim()).filter(Boolean))].slice(0,8);rec.language=g('language').slice(0,40);rec.platform=g('platform').slice(0,60);rec.notes=$('ctf-notes').value.trim().slice(0,5000);
+rec.genres=[...new Set(g('genres').split(',').map(x=>x.trim()).filter(Boolean))].slice(0,8);
+const _baseA=ctEditId?trackerMovies.find(x=>x.id===ctEditId):null,_oldA=(_baseA&&Array.isArray(_baseA.actors))?_baseA.actors:[];
+rec.actors=[...new Set(String(g('actors')||'').split(',').map(x=>x.trim().replace(/\s+/g,' ')).filter(Boolean))].slice(0,10).map(n=>{
+  const o=_oldA.filter(a=>String((a&&a.name)||a||'').toLowerCase()===n.toLowerCase())[0];
+  return {name:n,character:(o&&o.character)||''};
+});rec.language=g('language').slice(0,40);rec.platform=g('platform').slice(0,60);rec.notes=$('ctf-notes').value.trim().slice(0,5000);
 const dt=(k,lbl,fut)=>{const v=g(k);if(!v)return 0;const t=new Date(v+'T12:00:00').getTime();if(isNaN(t)){err.push(lbl+' is not a valid date.');return 0}if(fut&&t>now+864e5){err.push(lbl+' cannot be in the future.');return 0}return t};
 rec.addedAt=dt('addedAt','Date added',false);const wd=dt('watchedAt','Date watched',true);rec.watchedAt=rec.status==='watched'?wd:null;rec._wd=wd;return{err,rec}}
 function ctSubmit(){const{err,rec}=ctReadForm(),box=$('ctfErr');if(err.length){box.innerHTML=err.map(e=>'<div>• '+ctE(e)+'</div>').join('');box.hidden=false;box.scrollIntoView({block:'nearest'});return}
@@ -1952,7 +1972,7 @@ function addTrackerMovie(name,meta){meta=meta||{};const c=String(name||'').trim(
 trackerMovies.push(ctNormalize({id:genId(),name:c,addedAt:Date.now(),catalogId:meta.catalogId,tmdbId:meta.tmdbId,poster:meta.poster,backdrop:meta.backdrop,year:meta.year,rating:meta.rating,genres:meta.genres,actors:meta.actors,description:meta.description,language:meta.language,runtime:meta.runtime,releaseDate:meta.releaseDate}));return saveTracker()}
 async function ctBulk(to){const v=ctVisible().filter(m=>to==='watched'?ctSt(m)!=='watched':ctSt(m)==='watched');if(!v.length){showToast('Nothing to change in the current view');return}
 if(!await confirmDialog(to==='watched'?'Mark as watched?':'Mark as not watched?',v.length+' title(s) in the current view will be updated.'))return;v.forEach(m=>ctSetStatus(m,to==='watched'?'watched':'watchlist',true));saveTracker();renderTracker();showToast('✅ '+v.length+' updated')}
-function ctReset(){ctLimit=CT_PAGE;trackerFilter='all';trackerQuery='';ctGenre='';ctYear='';const q=$('trackerSearch');if(q)q.value='';ctSavePrefs();renderTracker()}
+function ctReset(){ctLimit=CT_PAGE;trackerFilter='all';trackerQuery='';ctGenre='';ctYear='';ctActor='';const q=$('trackerSearch');if(q)q.value='';ctSavePrefs();renderTracker()}
 
 /* ===== Multi-select bulk actions ===== */
 var ctSelMode=false,ctSel=new Set();
@@ -2015,10 +2035,13 @@ if(!id)return;const m=trackerMovies.find(x=>x.id===id);if(!m)return;
 if(a==='pick'){ctSelPick(id);return}
 if(a==='open')ctOpenDetail(id);else if(a==='fav')toggleTrackerFavorite(id);else if(a==='edit')ctOpenForm(id);else if(a==='del')deleteTrackerMovie(id);else if(a==='ep+')cvEpStep(m,1);else if(a==='ep-')cvEpStep(m,-1);else if(a==='start')ctSetStatus(m,'watching');else if(a==='done')ctSetStatus(m,'watched')});
 page.addEventListener('change',e=>{const t=e.target;if(t.dataset.a==='status'){const m=trackerMovies.find(x=>x.id===idOf(t));if(m)ctSetStatus(m,t.value);return}
-if(t.id==='trackerSort')trackerSort=t.value;else if(t.id==='ctGenre')ctGenre=t.value;else if(t.id==='ctYear')ctYear=t.value;else return;ctLimit=CT_PAGE;ctSavePrefs();renderTracker()});
+if(t.id==='trackerSort')trackerSort=t.value;else if(t.id==='ctGenre')ctGenre=t.value;else if(t.id==='ctYear')ctYear=t.value;else if(t.id==='ctActor')ctActor=t.value;else return;ctLimit=CT_PAGE;ctSavePrefs();renderTracker()});
 $('trackerSearch').addEventListener('input',e=>{clearTimeout(ctT);const v=e.target.value;$('ctClearSearch').hidden=!v;ctT=setTimeout(()=>{trackerQuery=v;ctLimit=CT_PAGE;renderTracker()},150)});
 $('markVisWatched')?.addEventListener('click',()=>ctBulk('watched'));$('markVisUnwatched')?.addEventListener('click',()=>ctBulk('unwatched'));
-$('ctDetail').addEventListener('click',e=>{if(e.target.id==='ctDetail'){ctHide('ctDetail');return}const t=e.target.closest('[data-d]');if(!t)return;const m=trackerMovies.find(x=>x.id===ctDetailId);if(!m)return;const a=t.dataset.d;if(a==='close')ctHide('ctDetail');else if(a==='fav')toggleTrackerFavorite(m.id);else if(a==='edit')ctOpenForm(m.id);else if(a==='del')deleteTrackerMovie(m.id);else if(a==='ep+')cvEpStep(m,1);else if(a==='ep-')cvEpStep(m,-1)});
+$('ctDetail').addEventListener('click',e=>{
+const chip=e.target.closest('[data-cast]');
+if(chip){const nm=chip.getAttribute('data-cast');ctHide('ctDetail');ctActor=nm;ctGenre='';ctYear='';ctLimit=CT_PAGE;ctSavePrefs();if(typeof nav==='function')nav('tracker');renderTracker();try{showToast('🎭 '+nm+' ki titles',2400)}catch(x){};return}
+if(e.target.id==='ctDetail'){ctHide('ctDetail');return}const t=e.target.closest('[data-d]');if(!t)return;const m=trackerMovies.find(x=>x.id===ctDetailId);if(!m)return;const a=t.dataset.d;if(a==='close')ctHide('ctDetail');else if(a==='fav')toggleTrackerFavorite(m.id);else if(a==='edit')ctOpenForm(m.id);else if(a==='del')deleteTrackerMovie(m.id);else if(a==='ep+')cvEpStep(m,1);else if(a==='ep-')cvEpStep(m,-1)});
 $('ctDetail').addEventListener('change',e=>{if(e.target.dataset.d==='status'){const m=trackerMovies.find(x=>x.id===ctDetailId);if(m)ctSetStatus(m,e.target.value)}});
 $('ctFormEl').addEventListener('submit',e=>{e.preventDefault();ctSubmit()});$('ctf-type').addEventListener('change',ctTypeUI);
 $('ctfClose').addEventListener('click',()=>ctHide('ctForm'));$('ctfCancel').addEventListener('click',()=>ctHide('ctForm'));
