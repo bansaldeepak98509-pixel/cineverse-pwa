@@ -1288,6 +1288,7 @@ Pathaan"></textarea>
 <div class="setting-row"><span>Export all data</span><button class="btn btn-secondary btn-sm" onclick="exportAllData()">💾 Export</button></div>
 <div class="setting-row"><span>Import all data</span><button class="btn btn-secondary btn-sm" onclick="document.getElementById('importAllDataFile').click()">📥 Import</button><input id="importAllDataFile" type="file" accept="application/json,.json" style="display:none"></div>
 <div class="setting-row"><span>Import undo karein<br><span id="cvRestoreText" style="font-size:.75rem;color:var(--muted)">—</span></span><button class="btn btn-ghost btn-sm" id="cvRestoreBtn" onclick="cvUndoImport()">↩️ Undo</button></div>
+<div class="setting-row"><span>Galti se sab "watched" ho gaya?<br><span style="font-size:.75rem;color:var(--muted)">pichhle 6 ghante ki galti wapas</span></span><button class="btn btn-ghost btn-sm" onclick="cvRevertRecentWatched()">↩️ Wapas</button></div>
 <div class="setting-row"><span>Last backup</span><span id="cvLastBackupText" style="font-size:.8rem;color:var(--muted)">—</span></div>
 <div class="setting-row"><span>Backup reminder<br><span id="cvBackupFreqTxt" style="font-size:.75rem;color:var(--muted)">—</span></span><div class="cv-seg" id="cvBackupFreq" role="radiogroup" aria-label="Backup reminder kitne din mein"><button type="button" role="radio" data-v="0" aria-checked="false">Off</button><button type="button" role="radio" data-v="7" aria-checked="false">7 din</button><button type="button" role="radio" data-v="14" aria-checked="false">14 din</button><button type="button" role="radio" data-v="30" aria-checked="false">30 din</button></div></div>
 <div class="setting-row"><span>Device storage</span><span id="cvStorageText" style="font-size:.8rem;color:var(--muted)">—</span></div>
@@ -1330,7 +1331,7 @@ Pathaan"></textarea>
 <button class="btn btn-danger btn-sm" onclick="clearManualTVSchedule()">🗑 Clear</button>
 </div>
 <p id="tvManualStatus" style="font-size:.8rem;color:var(--muted)"></p>
-<div class="setting-row" style="margin-top:8px"><span class="cv-ver">CineVerse v29 · aapka data sirf aapke device aur aapke cloud account mein</span></div>
+<div class="setting-row" style="margin-top:8px"><span class="cv-ver">CineVerse v30 · aapka data sirf aapke device aur aapke cloud account mein</span></div>
 </div>
 </main>
 <div class="modal-overlay" id="movieModal">
@@ -1971,7 +1972,10 @@ async function deleteTrackerMovie(id){const m=trackerMovies.find(x=>x.id===id);i
 function addTrackerMovie(name,meta){meta=meta||{};const c=String(name||'').trim().replace(/\s+/g,' ');if(!c){showToast('Please enter a title');return false}if(c.length>160){showToast('Title is too long');return false}if(trackerMovies.some(m=>m.name.toLowerCase()===c.toLowerCase())){showToast('“'+c+'” is already in your library');return false}
 trackerMovies.push(ctNormalize({id:genId(),name:c,addedAt:Date.now(),catalogId:meta.catalogId,tmdbId:meta.tmdbId,poster:meta.poster,backdrop:meta.backdrop,year:meta.year,rating:meta.rating,genres:meta.genres,actors:meta.actors,description:meta.description,language:meta.language,runtime:meta.runtime,releaseDate:meta.releaseDate}));return saveTracker()}
 async function ctBulk(to){const v=ctVisible().filter(m=>to==='watched'?ctSt(m)!=='watched':ctSt(m)==='watched');if(!v.length){showToast('Nothing to change in the current view');return}
-if(!await confirmDialog(to==='watched'?'Mark as watched?':'Mark as not watched?',v.length+' title(s) in the current view will be updated.'))return;v.forEach(m=>ctSetStatus(m,to==='watched'?'watched':'watchlist',true));saveTracker();renderTracker();showToast('✅ '+v.length+' updated')}
+if(!await confirmDialog(to==='watched'?'Mark as watched?':'Mark as not watched?',v.length+' title(s) in the current view will be updated.'))return;
+const _snap=(typeof cvSnap==='function')?cvSnap([STORAGE.tracker]):null;
+v.forEach(m=>ctSetStatus(m,to==='watched'?'watched':'watchlist',true));saveTracker();renderTracker();
+if(_snap&&typeof cvUndoToast==='function')cvUndoToast('✅ '+v.length+' titles update hui',_snap,8000);else showToast('✅ '+v.length+' updated')}
 function ctReset(){ctLimit=CT_PAGE;trackerFilter='all';trackerQuery='';ctGenre='';ctYear='';ctActor='';const q=$('trackerSearch');if(q)q.value='';ctSavePrefs();renderTracker()}
 
 /* ===== Multi-select bulk actions ===== */
@@ -1999,9 +2003,11 @@ async function ctSelBulk(action){
   if(action==='fav'){const to=!items.every(m=>m.favorite);items.forEach(m=>{m.favorite=to;m.updatedAt=Date.now()});saveTracker();
     ctSel.clear();ctSelMode=false;renderTracker();ctRenderSelBar();showToast('★ '+items.length+' favorite updated');return}
   const to=action==='watched'?'watched':'watching';
+  const cvS=(typeof cvSnap==='function')?cvSnap([STORAGE.tracker]):null;
   items.forEach(m=>ctSetStatus(m,to,true));saveTracker();
   ctSel.clear();ctSelMode=false;renderTracker();ctRenderSelBar();
-  showToast((to==='watched'?'✅ ':'▶ ')+items.length+' → '+(to==='watched'?'Watched':'Watching'));
+  if(cvS&&typeof cvUndoToast==='function')cvUndoToast((to==='watched'?'✅ ':'▶ ')+items.length+' → '+(to==='watched'?'Watched':'Watching'),cvS,8000);
+  else showToast((to==='watched'?'✅ ':'▶ ')+items.length+' → '+(to==='watched'?'Watched':'Watching'));
 }
 document.getElementById('page-home')?.addEventListener('click',e=>{
   const rem=e.target.closest('.cv-rem[data-rem]');
@@ -4283,6 +4289,35 @@ html[data-design] .cv-set-card>h4{font-size:var(--fs-md);text-transform:none;let
       try{showToast(v==='home'?'Ab app khulte hi Home khulega':'Ab app khulte hi My Tracker khulega',2600)}catch(e){}
     });
   });
+})();
+</script>
+<script>
+/* ===== Galti se "sab watched" ho gaya? — pichhle 6 ghante ki galti wapas ===== */
+(function(){
+  var WINDOW_MS=6*3600*1000;
+  window.cvRevertRecentWatched=async function(){
+    var now=Date.now();
+    var list=(typeof trackerMovies!=='undefined'?trackerMovies:[]).filter(function(m){
+      return m && m.watched && m.watchedAt && (now-m.watchedAt)<WINDOW_MS;
+    });
+    if(!list.length){
+      try{showToast('Pichhle 6 ghante mein koi title "watched" mark nahi hua')}catch(e){}
+      return;
+    }
+    var names=list.slice(0,5).map(function(m){return m.name}).join(', ');
+    var ok=false;
+    try{
+      ok=await confirmDialog('Wapas karein?', list.length+' titles jo pichhle 6 ghante mein "watched" mark hui thi, wo Watchlist ho jaayengi. Jo titles pehle se dekhi hui thi, wo waisi hi rahengi. ('+names+(list.length>5?'…':'')+')');
+    }catch(e){ok=true}
+    if(!ok)return;
+    var snap=(typeof cvSnap==='function')?cvSnap([STORAGE.tracker]):null;
+    list.forEach(function(m){m.status='watchlist';m.watched=false;m.watchedAt=null;m.updatedAt=Date.now()});
+    try{saveTracker()}catch(e){}
+    try{renderTracker()}catch(e){}
+    try{if(typeof updateTrackerStats==='function')updateTrackerStats()}catch(e){}
+    if(snap&&typeof cvUndoToast==='function')cvUndoToast('↩️ '+list.length+' titles Watchlist kiye',snap,9000);
+    else try{showToast('↩️ '+list.length+' titles Watchlist kiye')}catch(e){}
+  };
 })();
 </script>
 </body>
