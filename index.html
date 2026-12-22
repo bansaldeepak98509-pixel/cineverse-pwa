@@ -1008,6 +1008,21 @@ html[data-design="v2"] .ct-castchip:hover{border-color:rgba(242,199,119,.45);col
 .ct-card:focus-within,.ct-card:hover{content-visibility:visible}
 @media(prefers-reduced-motion:reduce){.ct-card{content-visibility:visible}}
 </style>
+<style id="premium3">
+/* Premium touches: halka gold sheen, crisper empty states, smoother chips */
+.empty-state{padding:44px 22px}
+.empty-state .icon{filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
+html[data-design="v2"] .section-title{letter-spacing:-.015em}
+html[data-design="v2"] .chip.active{box-shadow:0 6px 18px rgba(255,47,66,.28)}
+html[data-design="v2"] .ct-chip{letter-spacing:.01em}
+html[data-design="v2"] .ct-card{transition:transform .18s ease,border-color .18s ease}
+html[data-design="v2"] .ct-card:active{transform:scale(.985)}
+html[data-design="v2"] .ct-dhead::after{background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(8,8,14,.92))}
+html[data-design="v2"] .btn-primary{background-image:linear-gradient(135deg,#ff2f42,#ff6a3d 85%)}
+html[data-design="v2"] .stat-card .val,html[data-design="v2"] .cv-insight .v{font-variant-numeric:tabular-nums}
+html[data-design="v2"] .tracker-page-title{letter-spacing:-.03em}
+@media(prefers-reduced-motion:reduce){html[data-design="v2"] .ct-card{transition:none}}
+</style>
 </head>
 <body>
 <div class="offline-banner" id="offlineBanner">📡 Offline — local tracking works</div>
@@ -1354,7 +1369,7 @@ Pathaan"></textarea>
 <button class="btn btn-danger btn-sm" onclick="clearManualTVSchedule()">🗑 Clear</button>
 </div>
 <p id="tvManualStatus" style="font-size:.8rem;color:var(--muted)"></p>
-<div class="setting-row" style="margin-top:8px"><span class="cv-ver">CineVerse v34 · aapka data sirf aapke device aur aapke cloud account mein</span></div>
+<div class="setting-row" style="margin-top:8px"><span class="cv-ver">CineVerse v35 · aapka data sirf aapke device aur aapke cloud account mein</span></div>
 </div>
 </main>
 <div class="modal-overlay" id="movieModal">
@@ -1609,7 +1624,15 @@ setInterval(()=>{if(currentPage!=='tv')return;document.querySelectorAll('.tv-car
 
 function trackerCatalogMatch(t){if(!t)return null;return catalog.find(m=>(t.catalogId&&String(m.id)===String(t.catalogId))||(t.tmdbId&&String(m.tmdbId)===String(t.tmdbId))||String(m.title||'').toLowerCase()===String(t.name||'').toLowerCase())||null}
 function trackerToMovie(t){const m=trackerCatalogMatch(t);if(m)return m;return{id:t.id,title:t.name,tmdbId:t.tmdbId||null,poster:t.poster||'',backdrop:t.backdrop||'',year:t.year||null,rating:t.rating||0,genres:t.genres||[],actors:t.actors||[],description:t.description||'',language:t.language||'',runtime:t.runtime||0}}
-async function addSearchMovieToTracker(query,button){query=String(query||'').trim();if(!query)return;if(button){button.disabled=true;button.textContent='🔄 Adding…'}try{if(apiKey){const res=await searchTmdb(query);if(res.movies.length){let m=await enrichMovie(res.movies[0]);if(!catalog.some(x=>String(x.id)===String(m.id)))catalog.unshift(m);const ok=addTrackerMovie(m.title,{catalogId:m.id,tmdbId:m.tmdbId,poster:m.poster,backdrop:m.backdrop,year:m.year,rating:m.rating,genres:m.genres,actors:m.actors,description:m.description,language:m.language,runtime:m.runtime,releaseDate:m.releaseDate});if(ok){showToast('✅ '+m.title+' added with TMDB details');renderTracker()}return}}const ok=addTrackerMovie(query);if(ok){showToast('✅ '+query+' added to My Tracker');renderTracker()}}catch(e){const ok=addTrackerMovie(query);if(ok){showToast('✅ '+query+' added to My Tracker');renderTracker()}else showToast('❌ Could not add movie')}finally{if(button){button.disabled=false;button.textContent='📋 Add “'+query+'” to My Tracker'}}}
+async function addSearchMovieToTracker(query,button){query=String(query||'').trim();if(!query)return;if(button){button.disabled=true;button.textContent='🔄 Adding…'}try{if(apiKey){const res=await searchTmdb(query);if(res.movies.length){let m=await enrichMovie(res.movies[0]);
+  /* Naam tabhi badlo jab TMDB ka title bilkul wahi ho - warna user ne jo likha wahi rakho */
+  const same=String(m.title||'').trim().toLowerCase()===query.toLowerCase();
+  if(same){
+    if(!catalog.some(x=>String(x.id)===String(m.id)))catalog.unshift(m);
+    const ok=addTrackerMovie(query,{catalogId:m.id,tmdbId:m.tmdbId,poster:m.poster,backdrop:m.backdrop,year:m.year,rating:m.rating,genres:m.genres,actors:m.actors,description:m.description,language:m.language,runtime:m.runtime,releaseDate:m.releaseDate});
+    if(ok){showToast('✅ '+query+' added with TMDB details');renderTracker()}return
+  }
+}}const ok=addTrackerMovie(query);if(ok){showToast('✅ '+query+' added to My Tracker');renderTracker()}}catch(e){const ok=addTrackerMovie(query);if(ok){showToast('✅ '+query+' added to My Tracker');renderTracker()}else showToast('❌ Could not add movie')}finally{if(button){button.disabled=false;button.textContent='📋 Add “'+query+'” to My Tracker'}}}
 
 function tvNowParts(){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date());const o={};parts.forEach(x=>o[x.type]=x.value);return o}
 
@@ -1910,11 +1933,16 @@ if(ctGenre)l=l.filter(m=>(m.genres||[]).includes(ctGenre));if(ctYear)l=l.filter(
 if(ctActor)l=l.filter(m=>(m.actors||[]).some(a=>String((a&&a.name)||a||'')===ctActor));
 if(ctIndustry)l=l.filter(m=>ctIndustryOf(m)===ctIndustry);
 const q=String(trackerQuery||'').trim().toLowerCase();
-if(q)l=l.filter(m=>[m.name,m.year,(m.genres||[]).join(' '),m.language,m.platform,m.notes,ctTy(m)].join('\n').toLowerCase().includes(q));
+if(q)l=l.filter(m=>String(m.name||'').toLowerCase().includes(q));   /* sirf naam - genre/notes se nahi */
 const nm=(a,b)=>CT_COL.compare(a.name,b.name);
 const by=(f,d)=>(a,b)=>{const x=f(a),y=f(b);if(!x&&!y)return nm(a,b);if(!x)return 1;if(!y)return-1;return(x-y)*d||nm(a,b)};
 const S={az:nm,za:(a,b)=>nm(b,a),newest:by(m=>m.addedAt,-1),oldest:by(m=>m.addedAt,1),yearDesc:by(m=>Number(m.year)||0,-1),yearAsc:by(m=>Number(m.year)||0,1),ratingDesc:by(m=>m.myRating||0,-1),ratingAsc:by(m=>m.myRating||0,1),watched:by(m=>m.watchedAt||0,-1)};
-return l.sort(S[trackerSort]||nm)}
+const out=l.sort(S[trackerSort]||nm);
+if(q){
+  const rank=m=>{const n=String(m.name||'').toLowerCase();return n===q?0:(n.startsWith(q)?1:2)};
+  out.sort((a,b)=>rank(a)-rank(b));
+}
+return out}
 /* ---- rendering helpers ---- */
 function ctPoster(m){const u=ctUrl(m.poster),h=ctHue(m.name);return`<div class="ct-poster" data-h="${h}" data-n="${ctE(m.name)}">${u?`<img src="${ctE(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:`<div class="ct-fb" style="--h:${h}"><span>${ctE(m.name)}</span></div>`}</div>`}
 const ctMeta=m=>[m.year,ctTy(m),(m.genres||[]).slice(0,2).join(' / '),m.runtime?ctDur(m.runtime):''].filter(Boolean).join(' · ');
