@@ -4442,34 +4442,43 @@ html[data-design] .cv-set-card>h4{font-size:var(--fs-md);text-transform:none;let
     q.addEventListener('keydown',function(e){if(e.key==='Enter'){var first=el('cvActorList').querySelector('[data-actor]');if(first)pick(first.getAttribute('data-actor'))}});
     return ov;
   }
+  var letter='',mode='az',RK='cv_recent_actors';
+  function recent(){try{return JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){return []}}
+  function first(n){var c=n.charAt(0).toUpperCase();return /[A-Z]/.test(c)?c:'#'}
+  function btn(parent,text,on,fn){var x=document.createElement('button');x.type='button';x.textContent=text;if(on)x.className='on';x.onclick=fn;parent.appendChild(x);return x}
   function render(q){
     var box=el('cvActorList');if(!box)return;
-    var counts=allActors();
-    var names=Object.keys(counts).sort(function(a,b){return a.localeCompare(b)});
+    var counts=allActors(),names=Object.keys(counts).sort(function(a,b){return a.localeCompare(b)});
     var needle=String(q||'').trim().toLowerCase();
-    var shown=needle?names.filter(function(n){return n.toLowerCase().indexOf(needle)>-1}):names;
-    var cur=(typeof ctActor!=='undefined')?ctActor:'';
-    var html='<button type="button" class="cv-as-row all" data-actor=""><b>All actors</b><span>'+names.length+'</span></button>';
-    if(!names.length){
-      html+='<div class="cv-as-empty">Abhi kisi title mein actor add nahi kiya. Title edit karke "Main actor / cast" bharein, phir yahan naam se search karein.</div>';
-    }else if(!shown.length){
-      html+='<div class="cv-as-empty">“'+String(q).replace(/[<>&]/g,'')+'” naam ka koi actor nahi mila.</div>';
-    }else{
-      html+=shown.slice(0,300).map(function(n){
-        return '<button type="button" class="cv-as-row" data-actor="'+n.replace(/"/g,'&quot;')+'"><b>'+n.replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c]})+'</b><span>'+counts[n]+'</span></button>';
-      }).join('');
-    }
-    box.innerHTML=html;
-    if(!needle&&cur)box.scrollTop=0;
+    var shown=names.filter(function(n){return (!needle||n.toLowerCase().indexOf(needle)>-1)&&(!letter||first(n)===letter)});
+    if(mode==='top')shown.sort(function(a,b){return counts[b]-counts[a]});
+    var tabs=el('cvTabs');tabs.textContent='';
+    btn(tabs,'All actors',false,function(){pick('')});
+    btn(tabs,'A–Z',mode==='az',function(){mode='az';render(q)});
+    btn(tabs,'Sabse zyada titles',mode==='top',function(){mode='top';render(q)});
+    recent().filter(function(n){return counts[n]}).forEach(function(n){btn(tabs,'🕘 '+n,false,function(){pick(n)})});
+    box.textContent='';
+    shown.forEach(function(n){var r=btn(box,'',false,null);r.className='cv-as-row';r.setAttribute('data-actor',n);var t=document.createElement('b'),c=document.createElement('span');t.textContent=n;c.textContent=counts[n];r.append(t,c)});
+    if(!shown.length){var d=document.createElement('div');d.className='cv-as-empty';d.textContent=names.length?'Koi actor nahi mila':'Kisi title mein cast add karne par actor yahan dikhega';box.appendChild(d)}
+    var kb=el('cvKb');kb.textContent='';
+    'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('').forEach(function(l){
+      var x=btn(kb,l,letter===l,function(){letter=letter===l?'':l;el('cvActorQ').value='';el('cvActorQ').blur();render('')});
+      x.disabled=!names.some(function(n){return first(n)===l});
+    });
+    box.scrollTop=0;
   }
   function open(){
     var ov=build();
-    ov.classList.add('open');
-    ov.setAttribute('aria-hidden','false');
-    try{document.body.classList.add('ct-lock')}catch(e){}
+    if(!el('cvKb')){
+      var list=el('cvActorList');
+      var t=document.createElement('div');t.id='cvTabs';t.className='cv-tabs';list.before(t);
+      var k=document.createElement('div');k.id='cvKb';k.className='cv-kb';list.after(k);
+      el('cvActorQ').addEventListener('input',function(){if(letter){letter='';render(this.value)}});
+    }
+    letter='';el('cvActorQ').value='';
+    ov.classList.add('open');ov.setAttribute('aria-hidden','false');
+    document.body.classList.add('ct-lock');
     render('');
-    var q=el('cvActorQ');
-    if(q){q.value='';setTimeout(function(){try{q.focus()}catch(e){}},80)}
   }
   function close(){
     var ov=el('cvActorSheet');if(!ov)return;
@@ -4478,6 +4487,7 @@ html[data-design] .cv-set-card>h4{font-size:var(--fs-md);text-transform:none;let
     try{document.body.classList.remove('ct-lock')}catch(e){}
   }
   function pick(name){
+    if(name)try{localStorage.setItem(RK,JSON.stringify([name].concat(recent().filter(function(n){return n!==name})).slice(0,5)))}catch(e){}
     try{ctActor=name||'';ctLimit=(typeof CT_PAGE!=='undefined')?CT_PAGE:60;ctSavePrefs();renderTracker();
       showToast(name?('🎭 '+name+' ki titles'):'Saare actors',2200)}catch(e){}
     close();
@@ -4500,5 +4510,108 @@ html[data-design] .bottom-nav .nav-item[data-page="tracker"].active{background:#
 html[data-design] .bottom-nav .nav-item .nav-icon{display:flex;justify-content:center}
 html[data-design] .sidebar .nav-item[data-page="tracker"]{font-weight:700;margin-bottom:8px;border:1px solid rgba(255,47,66,.4)}
 </style>
+<style id="cvProTracker">
+#page-tracker .ct-quick{position:sticky;top:var(--cv-top,56px);z-index:80;margin:0 -16px 12px;padding:10px 16px;background:var(--bg);flex-wrap:wrap;display:flex;gap:8px}
+#page-tracker #trackerInput{flex:1;min-width:0;min-height:50px;border-radius:16px;padding:0 16px;font-size:1rem;background:var(--card);border:1px solid var(--border)}
+#page-tracker #trackerInput:focus{outline:0;border-color:#ff2f42;box-shadow:0 0 0 4px rgba(255,47,66,.14)}
+#page-tracker #trackerAddBtn{min-height:50px;border-radius:16px;padding:0 20px;background:#d91f32;color:#fff;font-weight:700}
+#cvFind{flex-basis:100%;max-height:42vh;overflow:auto;border-radius:16px;background:var(--bg2);border:1px solid var(--border)}
+#cvFind:empty{display:none}
+#cvFind>*{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:13px 16px;border-bottom:1px solid var(--border)}
+#cvFind small{color:var(--muted);white-space:nowrap}
+#page-tracker select#ctActor{display:none!important}
+#page-tracker #ctActorSearchBtn:not([hidden]){width:auto;min-height:42px;padding:0 16px;border-radius:12px;font-weight:600}
+#page-tracker .ct-head{margin-bottom:4px}
+#page-tracker .chip{border-radius:99px;min-height:38px}
+#cvActorSheet .ct-sheet{display:flex;flex-direction:column;height:92dvh;max-height:92dvh;overflow:hidden}
+#cvActorSheet .cv-as-list{flex:1;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain}
+.cv-tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 0;flex-shrink:0;scrollbar-width:none}
+.cv-tabs button{white-space:nowrap;padding:7px 14px;border-radius:99px;border:1px solid var(--border);background:var(--card);font-size:.8rem}
+.cv-tabs button.on{background:#d91f32;border-color:transparent;color:#fff}
+.cv-kb{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;padding-top:8px;border-top:1px solid var(--border);flex-shrink:0}
+.cv-kb button{height:40px;border-radius:10px;font-size:1.05rem;font-weight:600;background:var(--card)}
+.cv-kb button:disabled{opacity:.25}
+.cv-kb button.on{background:#d91f32;color:#fff}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var inp=$('trackerInput'),bar=inp&&inp.closest('.ct-quick'),page=$('page-tracker');
+  if(!bar)return;
+  page.insertBefore(bar,$('ctDash'));
+  inp.placeholder='Movie search karein ya add karein';
+  var box=document.createElement('div');box.id='cvFind';box.setAttribute('aria-live','polite');bar.appendChild(box);
+  function top(){var h=document.querySelector('.app-header');if(h)page.style.setProperty('--cv-top',h.offsetHeight+'px')}
+  function norm(t){return String(t||'').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu,'')}
+  function row(tag,a,b,fn){var r=document.createElement(tag),x=document.createElement('span'),y=document.createElement('small');x.textContent=a;y.textContent=b;r.append(x,y);if(fn){r.type='button';r.onclick=fn}box.appendChild(r)}
+  function find(){
+    top();box.textContent='';var q=norm(inp.value);if(!q)return;
+    var hit=trackerMovies.filter(function(m){return norm(m.name).indexOf(q)>-1});
+    hit.sort(function(a,b){return (norm(b.name)===q)-(norm(a.name)===q)});
+    if(!hit.length)row('div','My Tracker mein nahi hai','Add dabayein');
+    hit.slice(0,8).forEach(function(m){var st=CT_STATUS[ctSt(m)];row('button','✓ '+m.name+(m.year?' ('+m.year+')':''),st?st.l:'',function(){inp.blur();ctOpenDetail(m.id)})});
+    if(hit.length>8)row('div','Aur '+(hit.length-8)+' titles','Poora naam likhein');
+  }
+  inp.addEventListener('input',find);
+  inp.addEventListener('keydown',function(e){if(e.key==='Escape'){inp.value='';find()}});
+  $('trackerAddBtn').addEventListener('click',function(){setTimeout(find,0)});
+  window.addEventListener('resize',top);top();
+  var ab=$('ctActorSearchBtn');
+  function label(){if(ab)ab.textContent='🎭 '+(ctActor||'Actor chunein')}
+  var rt=window.renderTracker;window.renderTracker=function(){var r=rt.apply(this,arguments);label();return r};label();
+});
+</script>
+<style id="cvProPlus">
+#page-tracker .ct-head [data-ct="add"]{display:none}
+@media(max-width:767px){.app-header [aria-label="Tools aur apps"]{display:none}html[data-design] .app-header .search-wrap input{padding:9px 8px 9px 34px}}
+#cvActorSheet .cv-tabs,#cvActorSheet .cv-kb{padding-left:12px;padding-right:12px}
+#cvActorSheet .cv-kb{padding-bottom:calc(12px + var(--safe-b))}
+#page-tracker .ct-quick>button{min-height:50px;border-radius:16px}
+#page-tracker #trackerAddBtn{padding:0 16px}
+.cv-sq{min-width:48px;border:1px solid var(--border);background:var(--card);font-weight:700;font-size:.82rem}
+.cv-sq.on{background:#d91f32;color:#fff}
+@media(max-width:767px){
+#page-tracker #ctDash .ct-hero{min-height:0}
+#page-tracker #ctDash :has(>.ct-stat){display:flex;overflow-x:auto;scrollbar-width:none;gap:8px}
+#page-tracker #ctDash .ct-stat{flex:0 0 96px}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var inp=$('trackerInput'),addBtn=$('trackerAddBtn');if(!inp||!addBtn)return;
+  inp.placeholder='Search ya add…';
+  function sq(text,label,fn){var b=document.createElement('button');b.type='button';b.className='cv-sq';b.textContent=text;b.setAttribute('aria-label',label);b.onclick=fn;addBtn.before(b);return b}
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){var mic=sq('🎤','Bol kar search karein',function(){
+    try{var r=new SR();r.lang='en-IN';
+      r.onresult=function(e){inp.value=e.results[0][0].transcript.replace(/\.$/,'');inp.dispatchEvent(new Event('input'))};
+      r.onend=function(){mic.classList.remove('on')};
+      r.onerror=function(){showToast('Awaaz samajh nahi aayi')};
+      r.start();mic.classList.add('on')}catch(e){showToast('Voice search abhi nahi chal paaya')}
+  })}
+  var ov=document.createElement('div');ov.className='ct-overlay';ov.id='cvActorSheet';ov.dataset.kind='titles';
+  ov.innerHTML='<div class="ct-sheet" role="dialog" aria-modal="true" aria-label="Movies A–Z"><div class="ct-fh"><h3>Movies A–Z</h3><button type="button" class="ct-x2" aria-label="Close">✕</button></div><div class="cv-as-list"></div><div class="cv-kb"></div></div>';
+  var st=document.createElement('style');st.textContent='#cvTitleSheet .ct-sheet{display:flex;flex-direction:column;height:92dvh;max-height:92dvh;overflow:hidden}#cvTitleSheet .cv-as-list{flex:1;min-height:0;max-height:none;overflow:auto}#cvTitleSheet .cv-kb{padding:8px 12px calc(12px + var(--safe-b))}';
+  ov.id='cvTitleSheet';document.head.appendChild(st);document.body.appendChild(ov);
+  var list=ov.querySelector('.cv-as-list'),kb=ov.querySelector('.cv-kb'),letter='';
+  function first(n){var c=String(n).charAt(0).toUpperCase();return /[A-Z]/.test(c)?c:'#'}
+  function close(){ov.classList.remove('open');document.body.classList.remove('ct-lock')}
+  function draw(){
+    var all=trackerMovies.slice().sort(function(a,b){return a.name.localeCompare(b.name)});
+    list.textContent='';kb.textContent='';
+    all.filter(function(m){return !letter||first(m.name)===letter}).forEach(function(m){
+      var r=document.createElement('button'),t=document.createElement('b'),y=document.createElement('span');
+      r.type='button';r.className='cv-as-row';t.textContent=m.name;y.textContent=(CT_STATUS[ctSt(m)]||{}).l||'';r.append(t,y);
+      r.onclick=function(){close();ctOpenDetail(m.id)};list.appendChild(r)});
+    if(!all.length)list.textContent='Abhi koi movie add nahi ki';
+    'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('').forEach(function(l){
+      var b=document.createElement('button');b.type='button';b.textContent=l;if(l===letter)b.className='on';
+      b.disabled=!all.some(function(m){return first(m.name)===l});
+      b.onclick=function(){letter=letter===l?'':l;draw()};kb.appendChild(b)});
+    list.scrollTop=0;
+  }
+  ov.onclick=function(e){if(e.target===ov||e.target.closest('.ct-x2'))close()};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  sq('A–Z','Movies A se Z',function(){letter='';inp.blur();draw();ov.classList.add('open');document.body.classList.add('ct-lock')});
+});
+</script>
 </body>
 </html>
