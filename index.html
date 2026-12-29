@@ -326,6 +326,38 @@ body.ct-lock{overflow:hidden!important}body.ct-lock .bottom-nav{display:none}bod
 .ct-warn{background:var(--warn-soft);color:var(--warn);border-radius:14px;padding:10px 12px;font-size:.8rem;margin-bottom:10px}.ct-warn .ct-link{color:var(--warn);text-decoration:underline}
 .ct-shuf{border:1px solid rgba(255,255,255,.35);color:#fff;min-height:44px}
 .modal-overlay{z-index:1000}.confirm-overlay{z-index:1300}.toast{z-index:1200}
+/* ---- tracker v39: rewatch, tags, goal, heatmap, year in review ---- */
+.ct-xtra{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;min-width:0}
+.ct-rw{font-size:.66rem;color:#c4a1ff;font-weight:600;white-space:nowrap}
+.ct-tag{font-size:.64rem;padding:1px 7px;border-radius:99px;background:var(--card);border:1px solid var(--border);color:var(--text2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:22px}
+.ct-dtools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.ct-dtools .btn{flex:1 1 150px;min-height:44px;justify-content:center}
+.ct-goal,.ct-heat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.ct-goal-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:.9rem}
+.ct-goal small{display:block;margin-top:6px;color:var(--muted);font-size:.74rem}
+.ct-goal.off{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem;color:var(--text2)}
+.ct-heat-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.9rem;margin-bottom:8px;flex-wrap:wrap}.ct-heat-h small{color:var(--muted);font-size:.72rem}
+.ct-hscroll{overflow-x:auto;direction:rtl;scrollbar-width:thin;padding-bottom:4px}
+.ct-hgrid{direction:ltr;display:inline-grid;grid-template-rows:repeat(7,12px);grid-auto-flow:column;grid-auto-columns:12px;gap:3px}
+.ct-hc{display:block;width:12px;height:12px;border-radius:3px;background:var(--card-h);cursor:pointer;font-style:normal}
+.ct-hc.pad{background:transparent;cursor:default}
+.ct-hc.l1{background:rgba(229,9,20,.35)}.ct-hc.l2{background:rgba(229,9,20,.55)}.ct-hc.l3{background:rgba(229,9,20,.78)}.ct-hc.l4{background:var(--accent)}
+.ct-hc.today{outline:1px solid var(--text2);outline-offset:1px}
+.ct-hleg{display:flex;align-items:center;gap:3px;justify-content:flex-end;font-size:.66rem;color:var(--muted);margin-top:6px}.ct-hleg .ct-hc{cursor:default}
+.ct-tagbox{display:flex;gap:8px;align-items:flex-start;margin:10px 0 4px}
+.ct-tagchips{display:flex;flex-wrap:wrap;gap:6px;min-width:0;flex:1;align-items:center}
+.ct-tagchip{display:inline-flex;align-items:center;gap:2px;padding:0 2px 0 10px;border-radius:99px;background:var(--card);border:1px solid var(--border);font-size:.78rem;max-width:100%}
+.ct-tagchip button{width:30px;height:30px;border-radius:50%;color:var(--muted)}
+.ct-tagadd{display:inline-flex;gap:4px}.ct-tagadd input{width:124px;height:32px;padding:0 10px;border-radius:99px;background:var(--card);border:1px solid var(--border);color:var(--text);font-size:.8rem;outline:none}.ct-tagadd input:focus{border-color:var(--accent)}.ct-tagadd button{width:32px;height:32px;border-radius:50%;background:var(--card);border:1px solid var(--border)}
+.ct-tagsug{display:flex;flex-wrap:wrap;gap:6px}.ct-tagsug:empty{display:none}.ct-tagsug button{font-size:.74rem;padding:4px 10px;border-radius:99px;background:var(--card);border:1px solid var(--border);color:var(--text2);min-height:30px}
+.ct-yir-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+@media(min-width:480px){.ct-yir-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ct-yir-sec{margin-top:14px}.ct-yir-sec h4{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ct-yir-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;font-size:.86rem;padding:3px 0}.ct-yir-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ct-yir-row b{font-weight:600;color:var(--text2);font-size:.8rem}
+.ct-yir-bar{grid-column:1/-1;height:6px;border-radius:99px;background:var(--card-h);overflow:hidden}.ct-yir-bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.ct-yir-best{display:flex;width:100%;text-align:left;align-items:center;gap:10px;padding:10px;border-radius:14px;background:var(--card);border:1px solid var(--border)}.ct-yir-best b{color:var(--fav)}
+.ct-yir-mon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:84px;margin-top:6px}
+.ct-yir-mon div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.58rem;color:var(--muted);gap:2px}
+.ct-yir-mon i{display:block;width:100%;background:var(--accent-soft);border-radius:4px 4px 0 0;min-height:2px}.ct-yir-mon .on i{background:var(--accent)}.ct-yir-mon .on{color:var(--text)}
 </style>
 <link rel="manifest" href="manifest.json"/>
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"/>
@@ -1237,7 +1269,7 @@ Pathaan"></textarea>
 <button type="button" class="chip active" data-f="all">All</button><button type="button" class="chip" data-f="watchlist">Watchlist</button><button type="button" class="chip" data-f="watching">Watching</button><button type="button" class="chip" data-f="watched">Watched</button><button type="button" class="chip" data-f="onhold">On Hold</button><button type="button" class="chip" data-f="dropped">Dropped</button><button type="button" class="chip" data-f="favorite">★ Favorites</button><button type="button" class="chip" data-f="movie">Movies</button><button type="button" class="chip" data-f="series">Series</button>
 </div>
 <button type="button" class="btn btn-ghost btn-sm ct-selbtn" data-a="selmode" id="ctSelBtn" aria-pressed="false">☑️ Select</button>
-<div class="ct-selects"><select id="trackerSort" aria-label="Sort by"><option value="az">Title A–Z</option><option value="za">Title Z–A</option><option value="newest">Recently Added</option><option value="oldest">Oldest Added</option><option value="yearDesc">Year: Newest</option><option value="yearAsc">Year: Oldest</option><option value="ratingDesc">Highest Rated</option><option value="ratingAsc">Lowest Rated</option><option value="watched">Recently Watched</option></select><select id="ctGenre" aria-label="Filter by genre" hidden></select><select id="ctYear" aria-label="Filter by year" hidden></select><select id="ctActor" aria-label="Filter by actor" hidden></select><select id="ctIndustry" aria-label="Filter by industry" hidden></select><button type="button" class="ct-asbtn" id="ctActorSearchBtn" title="Actor search" aria-label="Actor search" hidden>🔍</button></div>
+<div class="ct-selects"><select id="trackerSort" aria-label="Sort by"><option value="az">Naam (A–Z)</option><option value="za">Naam (Z–A)</option><option value="newest">Recently Added</option><option value="oldest">Oldest Added</option><option value="yearDesc">Year: Newest</option><option value="yearAsc">Year: Oldest</option><option value="ratingDesc">Meri rating (high pehle)</option><option value="ratingAsc">Meri rating (low pehle)</option><option value="watched">Recently Watched</option><option value="releaseDesc">Release date (newest)</option><option value="runtimeAsc">Runtime (chhoti pehle)</option><option value="rewatchDesc">Sabse zyada baar dekhi</option></select><select id="ctGenre" aria-label="Filter by genre" hidden></select><select id="ctYear" aria-label="Filter by year" hidden></select><select id="ctActor" aria-label="Filter by actor" hidden></select><select id="ctIndustry" aria-label="Filter by industry" hidden></select><select id="ctTag" aria-label="Tag se filter" hidden></select><datalist id="ctTagList"></datalist><button type="button" class="ct-asbtn" id="ctActorSearchBtn" title="Actor search" aria-label="Actor search" hidden>🔍</button></div>
 <div class="ct-count" id="ctCount" aria-live="polite"></div>
 </div>
 <div id="trackerList" class="ct-grid"></div>
@@ -1248,6 +1280,7 @@ Pathaan"></textarea>
 <button type="button" class="btn btn-primary btn-sm" data-a="bulk-watched">✓ Watched</button>
 <button type="button" class="btn btn-secondary btn-sm" data-a="bulk-watching">▶ Watching</button>
 <button type="button" class="btn btn-secondary btn-sm" data-a="bulk-fav">★ Favorite</button>
+<button type="button" class="btn btn-secondary btn-sm" data-a="bulk-tag">🏷️ Tag lagao</button>
 <button type="button" class="btn btn-danger btn-sm" data-a="bulk-del">🗑 Delete</button>
 <button type="button" class="btn btn-ghost btn-sm" data-a="selmode" aria-label="Selection band karein">✕</button>
 </div>
@@ -1401,6 +1434,7 @@ Pathaan"></textarea>
 <div class="ct-f2"><div class="ct-f"><label for="ctf-year">Release year</label><input id="ctf-year" inputmode="numeric" maxlength="4" placeholder="e.g. 2014"/></div><div class="ct-f"><label for="ctf-myRating">My rating</label><select id="ctf-myRating"></select></div></div>
 <div class="ct-f"><label for="ctf-release">Release date (optional — release reminder ke liye)</label><input id="ctf-release" type="date"/></div>
 <div class="ct-f"><label for="ctf-actors">Main actor / cast (comma separated)</label><input id="ctf-actors" placeholder="jaise: Aamir Khan, Kajol" maxlength="200" enterkeyhint="next"/></div>
+<div class="ct-f"><label for="ctf-tags">Tags / apni lists (comma se alag)</label><input id="ctf-tags" placeholder="jaise: Weekend, Family, Dobara dekhni hai" maxlength="300" enterkeyhint="next" list="ctTagList"/><div class="ct-tagsug" id="ctfTagSug"></div></div>
 <div class="ct-f"><label for="ctf-industry">Industry</label><select id="ctf-industry"><option value="">Auto (language se)</option><option value="bollywood">Bollywood (Hindi)</option><option value="south">South Indian (Tamil / Telugu / Malayalam / Kannada)</option><option value="hollywood">Hollywood (English)</option><option value="other">Other</option></select></div>
 <div class="ct-f"><label for="ctf-poster">Poster image link (optional)</label><input id="ctf-poster" type="url" inputmode="url" placeholder="https://…"/></div>
 <label class="ct-chk"><input type="checkbox" id="ctf-favorite"/> Add to favorites</label>
@@ -1891,7 +1925,8 @@ tvOrgRender()}
 /* ===== CineVerse Personal Tracker — premium upgrade (storage keys unchanged) ===== */
 const CT_PREFS_KEY='cv_tracker_prefs_v1',CT_TYPES=['Movie','Series','Anime','Documentary','Other'];
 const CT_STATUS={watchlist:{l:'Watchlist',i:'🕒'},watching:{l:'Watching',i:'▶️'},watched:{l:'Watched',i:'✅'},onhold:{l:'On Hold',i:'⏸️'},dropped:{l:'Dropped',i:'🚫'}};
-const CT_COL=new Intl.Collator(undefined,{sensitivity:'base'}),CT_FEAT_KEY='cv_tracker_featured_v1',CT_PAGE=36;
+const CT_COL=new Intl.Collator(undefined,{sensitivity:'base'}),CT_FEAT_KEY='cv_tracker_featured_v1',CT_PAGE=40;
+let ctTag='',ctHeat={},ctIO=null;
 let ctLimit=CT_PAGE,ctGenre='',ctYear='',ctActor='',ctIndustry='',ctEditId=null,ctBound=false,ctDetailId=null,ctFocus=null,ctT=0;
 const ctE=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ctMs=v=>{if(!v)return 0;if(typeof v==='number')return isFinite(v)?v:0;const t=Date.parse(v);return isNaN(t)?0:t};
@@ -1904,12 +1939,23 @@ const ctDay=ms=>ms?cvLocalDate(ms):'';
 const ctDur=n=>n>=60?Math.floor(n/60)+'h'+(n%60?' '+n%60+'m':''):n+'m';
 const ctHue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
 const ctIsSer=m=>ctTy(m)==='Series'||ctTy(m)==='Anime';
+/* v39: optional fields - tags (strings) aur rewatches (timestamps). Purane records mein na hon to [] maana jaata hai */
+const ctTags=m=>Array.isArray(m&&m.tags)?m.tags:[];
+const ctRw=m=>Array.isArray(m&&m.rewatches)?m.rewatches:[];
+const ctCleanTags=a=>{const seen=new Set(),out=[];(Array.isArray(a)?a:String(a==null?'':a).split(',')).forEach(t=>{t=String(t==null?'':t).replace(/^#+/,'').trim().replace(/\s+/g,' ').slice(0,30);const k=t.toLowerCase();if(t&&!seen.has(k)){seen.add(k);out.push(t)}});return out.slice(0,20)};
+const ctViews=m=>(ctSt(m)==='watched'?1:0)+ctRw(m).length;
+/* har 'dekha' event ka time: pehli baar (watchedAt) + har rewatch */
+function ctEvents(m){const e=[];if(ctSt(m)==='watched'){const w=ctMs(m.watchedAt);if(w)e.push(w)}ctRw(m).forEach(t=>{t=ctMs(t);if(t)e.push(t)});return e}
 /* Safe defaults when reading: unknown/legacy fields are preserved, missing new fields get defaults */
 function ctNormalize(m){const st=CT_STATUS[m.status]?m.status:(m.watched?'watched':'watchlist');
-return Object.assign({},m,{id:m.id||genId(),name:String(m.name||m.title||'Untitled'),status:st,watched:st==='watched',favorite:!!m.favorite,addedAt:ctMs(m.addedAt)||Date.now(),watchedAt:st==='watched'?(ctMs(m.watchedAt)||null):null,catalogId:m.catalogId||null,tmdbId:m.tmdbId||null,poster:m.poster||'',backdrop:m.backdrop||'',year:m.year||null,rating:Number(m.rating)||0,genres:Array.isArray(m.genres)?m.genres.map(String):[],industry:(['bollywood','south','hollywood','other'].indexOf(m.industry)>-1?m.industry:''),actors:(Array.isArray(m.actors)?m.actors:[]).map(a=>a&&typeof a==='object'?{name:String(a.name||'').trim(),character:String(a.character||'')}:{name:String(a||'').trim(),character:''}).filter(a=>a.name),description:m.description||'',language:m.language||'',runtime:Number(m.runtime)||0,type:ctTy(m),myRating:ctNum(m.myRating,0,10),notes:String(m.notes||''),platform:String(m.platform||''),season:ctNum(m.season,0,9999),episode:ctNum(m.episode,0,9999),progressMin:ctNum(m.progressMin,0,100000),releaseDate:String(m.releaseDate||'')})}
+return Object.assign({},m,{id:m.id||genId(),name:String(m.name||m.title||'Untitled'),status:st,watched:st==='watched',favorite:!!m.favorite,addedAt:ctMs(m.addedAt)||Date.now(),watchedAt:st==='watched'?(ctMs(m.watchedAt)||null):null,catalogId:m.catalogId||null,tmdbId:m.tmdbId||null,poster:m.poster||'',backdrop:m.backdrop||'',year:m.year||null,rating:Number(m.rating)||0,genres:Array.isArray(m.genres)?m.genres.map(String):[],industry:(['bollywood','south','hollywood','other'].indexOf(m.industry)>-1?m.industry:''),actors:(Array.isArray(m.actors)?m.actors:[]).map(a=>a&&typeof a==='object'?{name:String(a.name||'').trim(),character:String(a.character||'')}:{name:String(a||'').trim(),character:''}).filter(a=>a.name),description:m.description||'',language:m.language||'',runtime:Number(m.runtime)||0,type:ctTy(m),myRating:ctNum(m.myRating,0,10),notes:String(m.notes||''),platform:String(m.platform||''),season:ctNum(m.season,0,9999),episode:ctNum(m.episode,0,9999),progressMin:ctNum(m.progressMin,0,100000),releaseDate:String(m.releaseDate||''),tags:ctCleanTags(ctTags(m)),rewatches:ctRw(m).map(ctMs).filter(Boolean).sort((a,b)=>a-b)})}
 function ctSetStatus(m,s,quiet){if(typeof cvHaptic==='function')cvHaptic(12);if(!CT_STATUS[s])return;m.status=s;m.watched=s==='watched';if(s==='watched'){if(!m.watchedAt)m.watchedAt=Date.now()}else m.watchedAt=null;m.updatedAt=Date.now();if(!quiet){saveTracker();renderTracker();ctRefreshDetail(m.id);showToast(CT_STATUS[s].i+' '+m.name+' → '+CT_STATUS[s].l)}}
-function ctLoadPrefs(){try{const p=JSON.parse(localStorage.getItem(CT_PREFS_KEY)||'{}');const F=['all','watchlist','watching','watched','onhold','dropped','favorite','movie','series'],S=['az','za','newest','oldest','yearDesc','yearAsc','ratingDesc','ratingAsc','watched'];if(F.includes(p.f))trackerFilter=p.f;if(S.includes(p.s))trackerSort=p.s;ctGenre=typeof p.g==='string'?p.g:'';ctYear=typeof p.y==='string'?p.y:'';ctActor=typeof p.a==='string'?p.a:'';ctIndustry=(['bollywood','south','hollywood','other'].indexOf(p.i)>-1)?p.i:''}catch(e){}}
-function ctSavePrefs(){try{localStorage.setItem(CT_PREFS_KEY,JSON.stringify({f:trackerFilter,s:trackerSort,g:ctGenre,y:ctYear,a:ctActor,i:ctIndustry}))}catch(e){}}
+function ctLoadPrefs(){try{const p=JSON.parse(localStorage.getItem(CT_PREFS_KEY)||'{}');const F=['all','watchlist','watching','watched','onhold','dropped','favorite','movie','series'],S=['az','za','newest','oldest','yearDesc','yearAsc','ratingDesc','ratingAsc','watched','releaseDesc','runtimeAsc','rewatchDesc'];if(F.includes(p.f))trackerFilter=p.f;if(S.includes(p.s))trackerSort=p.s;ctGenre=typeof p.g==='string'?p.g:'';ctYear=typeof p.y==='string'?p.y:'';ctActor=typeof p.a==='string'?p.a:'';ctIndustry=(['bollywood','south','hollywood','other'].indexOf(p.i)>-1)?p.i:'';ctTag=typeof p.t==='string'?p.t:''}catch(e){}}
+function ctSavePrefs(){try{localStorage.setItem(CT_PREFS_KEY,JSON.stringify({f:trackerFilter,s:trackerSort,g:ctGenre,y:ctYear,a:ctActor,i:ctIndustry,t:ctTag,goals:ctGoalsRead()}))}catch(e){}}
+/* v39: saal ka goal - same prefs key ke andar 'goals' {2026:50}; har baar storage se padha jaata hai taaki cloud sync ke baad bhi sahi rahe */
+function ctGoalsRead(){try{const p=JSON.parse(localStorage.getItem(CT_PREFS_KEY)||'{}');return(p&&p.goals&&typeof p.goals==='object'&&!Array.isArray(p.goals))?p.goals:{}}catch(e){return{}}}
+function ctGoalGet(y){const n=Number(ctGoalsRead()[y]);return Number.isInteger(n)&&n>0?n:0}
+function ctGoalSet(y,n){const g=ctGoalsRead();if(n>0)g[y]=n;else delete g[y];try{let p=null;try{p=JSON.parse(localStorage.getItem(CT_PREFS_KEY)||'{}')}catch(e){}if(!p||typeof p!=='object')p={};p.goals=g;localStorage.setItem(CT_PREFS_KEY,JSON.stringify(p))}catch(e){}}
 /* ---- filtering / sorting ---- */
 /* Bollywood = Hindi, Hollywood = English, baaki languages = Other */
 function ctIndustryOf(m){
@@ -1932,11 +1978,12 @@ if(CT_STATUS[f])l=l.filter(m=>ctSt(m)===f);else if(f==='favorite')l=l.filter(m=>
 if(ctGenre)l=l.filter(m=>(m.genres||[]).includes(ctGenre));if(ctYear)l=l.filter(m=>String(m.year)===ctYear);
 if(ctActor)l=l.filter(m=>(m.actors||[]).some(a=>String((a&&a.name)||a||'')===ctActor));
 if(ctIndustry)l=l.filter(m=>ctIndustryOf(m)===ctIndustry);
+if(ctTag){const tg=ctTag.toLowerCase();l=l.filter(m=>ctTags(m).some(t=>String(t).toLowerCase()===tg))}
 const q=String(trackerQuery||'').trim().toLowerCase();
 if(q)l=l.filter(m=>String(m.name||'').toLowerCase().includes(q));   /* sirf naam - genre/notes se nahi */
 const nm=(a,b)=>CT_COL.compare(a.name,b.name);
 const by=(f,d)=>(a,b)=>{const x=f(a),y=f(b);if(!x&&!y)return nm(a,b);if(!x)return 1;if(!y)return-1;return(x-y)*d||nm(a,b)};
-const S={az:nm,za:(a,b)=>nm(b,a),newest:by(m=>m.addedAt,-1),oldest:by(m=>m.addedAt,1),yearDesc:by(m=>Number(m.year)||0,-1),yearAsc:by(m=>Number(m.year)||0,1),ratingDesc:by(m=>m.myRating||0,-1),ratingAsc:by(m=>m.myRating||0,1),watched:by(m=>m.watchedAt||0,-1)};
+const S={az:nm,za:(a,b)=>nm(b,a),newest:by(m=>m.addedAt,-1),oldest:by(m=>m.addedAt,1),yearDesc:by(m=>Number(m.year)||0,-1),yearAsc:by(m=>Number(m.year)||0,1),ratingDesc:by(m=>m.myRating||0,-1),ratingAsc:by(m=>m.myRating||0,1),watched:by(m=>m.watchedAt||0,-1),releaseDesc:by(m=>ctMs(m.releaseDate)||(Number(m.year)?new Date(Number(m.year),0,1).getTime():0),-1),runtimeAsc:by(m=>Number(m.runtime)||0,1),rewatchDesc:by(m=>ctViews(m),-1)};
 const out=l.sort(S[trackerSort]||nm);
 if(q){
   const rank=m=>{const n=String(m.name||'').toLowerCase();return n===q?0:(n.startsWith(q)?1:2)};
@@ -1949,7 +1996,10 @@ const ctMeta=m=>[m.year,ctTy(m),(m.genres||[]).slice(0,2).join(' / '),m.runtime?
 const ctChip=(m,cls)=>{const s=ctSt(m);return`<span class="ct-chip s-${s} ${cls||''}">${CT_STATUS[s].i} ${CT_STATUS[s].l}</span>`};
 function ctProg(m){if(ctIsSer(m)&&(m.season||m.episode))return'S'+(m.season||1)+' · E'+(m.episode||'–');if(m.progressMin&&m.runtime)return m.progressMin+'/'+m.runtime+' min';return''}
 function ctCard(m){const bad=m.name==='Loading…',t=ctE(bad?'⚠️ Title missing — ✎ se naam likhein':m.name),st=ctSt(m),pg=st==='watching'?ctProg(m):'';
-return`<article class="ct-card${ctSelMode?(ctSel.has(m.id)?' sel':'')+' ct-selmode':''}" data-id="${ctE(m.id)}"><div class="ct-pw">${ctSelMode?`<button type="button" class="ct-pick" data-a="pick" aria-pressed="${ctSel.has(m.id)}" aria-label="Select ${t}">${ctSel.has(m.id)?'✓':''}</button>`:''}<button type="button" class="ct-open" data-a="open" aria-label="Open details: ${t}">${ctPoster(m)}</button>${ctChip(m)}<button type="button" class="ct-fav${m.favorite?' on':''}" data-a="fav" aria-pressed="${!!m.favorite}" aria-label="${m.favorite?'Remove from favorites':'Add to favorites'}" title="Favorite">${m.favorite?'★':'☆'}</button>${m.myRating?`<span class="ct-rate">★ ${m.myRating}</span>`:''}</div><div class="ct-info"><button type="button" class="ct-title" data-a="open" title="${t}">${t}</button><div class="ct-meta">${ctE(ctMeta(m))||'&nbsp;'}</div>${(window.cvEpHtml&&cvEpHtml(m))||(pg?`<div class="ct-prog">${ctE(pg)}</div>`:'')}<div class="ct-actions"><select data-a="status" aria-label="Change status of ${t}">${Object.keys(CT_STATUS).map(k=>`<option value="${k}"${k===st?' selected':''}>${CT_STATUS[k].l}</option>`).join('')}</select><button type="button" data-a="edit" aria-label="Edit ${t}" title="Edit">✎</button><button type="button" class="danger" data-a="del" aria-label="Delete ${t}" title="Delete">🗑</button></div></div></article>`}
+return`<article class="ct-card${ctSelMode?(ctSel.has(m.id)?' sel':'')+' ct-selmode':''}" data-id="${ctE(m.id)}"><div class="ct-pw">${ctSelMode?`<button type="button" class="ct-pick" data-a="pick" aria-pressed="${ctSel.has(m.id)}" aria-label="Select ${t}">${ctSel.has(m.id)?'✓':''}</button>`:''}<button type="button" class="ct-open" data-a="open" aria-label="Open details: ${t}">${ctPoster(m)}</button>${ctChip(m)}<button type="button" class="ct-fav${m.favorite?' on':''}" data-a="fav" aria-pressed="${!!m.favorite}" aria-label="${m.favorite?'Remove from favorites':'Add to favorites'}" title="Favorite">${m.favorite?'★':'☆'}</button>${m.myRating?`<span class="ct-rate">★ ${m.myRating}</span>`:''}</div><div class="ct-info"><button type="button" class="ct-title" data-a="open" title="${t}">${t}</button><div class="ct-meta">${ctE(ctMeta(m))||'&nbsp;'}</div>${ctCardXtra(m)}${(window.cvEpHtml&&cvEpHtml(m))||(pg?`<div class="ct-prog">${ctE(pg)}</div>`:'')}<div class="ct-actions"><select data-a="status" aria-label="Change status of ${t}">${Object.keys(CT_STATUS).map(k=>`<option value="${k}"${k===st?' selected':''}>${CT_STATUS[k].l}</option>`).join('')}</select><button type="button" data-a="edit" aria-label="Edit ${t}" title="Edit">✎</button><button type="button" class="danger" data-a="del" aria-label="Delete ${t}" title="Delete">🗑</button></div></div></article>`}
+function ctCardXtra(m){const rw=ctRw(m).length,tg=ctTags(m);let h='';if(rw)h+=`<span class="ct-rw">🔁 ${ctViews(m)} baar dekhi</span>`;
+if(tg.length)h+=tg.slice(0,2).map(t=>`<button type="button" class="ct-tag" data-a="tagf" data-tag="${ctE(t)}" title="#${ctE(t)} wali titles dikhao">#${ctE(t)}</button>`).join('')+(tg.length>2?`<span class="ct-tag">+${tg.length-2}</span>`:'');
+return h?`<div class="ct-xtra">${h}</div>`:''}
 const ctMini=m=>{const p=ctSt(m)==='watching'?ctProg(m):'';return`<button type="button" class="ct-mini" data-a="open" data-id="${ctE(m.id)}" title="${ctE(m.name)}">${ctPoster(m)}<span>${ctE(m.name)}</span>${p?`<em>${ctE(p)}</em>`:m.year?`<em>${ctE(m.year)}</em>`:''}</button>`};
 function ctFeatPool(exceptId){return trackerMovies.filter(m=>{const s=ctSt(m);return(s==='watchlist'||s==='watching')&&m.id!==exceptId&&m.name!=='Loading…'})}
 function ctFeatSave(m){try{localStorage.setItem(CT_FEAT_KEY,JSON.stringify({id:m.id,at:Date.now()}))}catch(e){}try{addShuffleHistory({id:m.id,name:m.name})}catch(e){}}
@@ -1966,13 +2016,13 @@ return`<section class="ct-hero" data-id="${ctE(m.id)}" style="--h:${ctHue(m.name
 function ctRenderDash(){const el=$('ctDash');if(!el)return;const L=trackerMovies,n=L.length;
 if(!n){el.innerHTML='<section class="ct-welcome"><div class="ct-welcome-ico">🎬</div><h2>Your personal cinema starts here</h2><p>Save what you want to watch, track what you are watching and rate what you have finished. Everything stays on this device.</p><button type="button" class="btn btn-primary" data-ct="add">＋ Add Movie</button></section>';return}
 const c=s=>L.filter(m=>ctSt(m)===s).length,w=c('watched'),pct=Math.round(w/n*100);
-const mins=L.reduce((a,m)=>a+(ctSt(m)==='watched'&&m.runtime>0&&!ctIsSer(m)?m.runtime:0),0);
-const T=[['Total',n,''],['Watched',w,'ok'],['Unwatched',n-w,'warn'],['Watching',c('watching'),'pur'],['Watchlist',c('watchlist'),'blue'],['Favorites',L.filter(m=>m.favorite).length,'fav']];if(mins)T.push(['Watch time',ctDur(mins),'']);T.push(['Completion',pct+'%','ok']);
+const mins=L.reduce((a,m)=>a+(m.runtime>0&&!ctIsSer(m)?m.runtime*ctViews(m):0),0),rwT=L.reduce((a,m)=>a+ctRw(m).length,0);
+const T=[['Total',n,''],['Watched',w,'ok'],['Unwatched',n-w,'warn'],['Watching',c('watching'),'pur'],['Watchlist',c('watchlist'),'blue'],['Favorites',L.filter(m=>m.favorite).length,'fav']];if(mins)T.push(['Watch time',ctDur(mins),'']);if(rwT)T.push(['Dobara dekhi',rwT,'pur']);T.push(['Completion',pct+'%','ok']);
 const rail=(t,a)=>a.length?`<section class="ct-sec"><h3>${t} <small>${a.length}</small></h3><div class="ct-rail">${a.slice(0,12).map(ctMini).join('')}</div></section>`:'';
 const rec=(f,d)=>L.filter(f).sort((a,b)=>d(b)-d(a));
 const fm=ctFeatured(),bad=L.filter(m=>m.name==='Loading…').length;
 el.innerHTML=(fm?ctHero(fm):'')+`<div class="ct-stats">${T.map(s=>`<div class="ct-stat ${s[2]}"><b>${ctE(s[1])}</b><span>${s[0]}</span></div>`).join('')}</div><div class="progress-section"><div class="progress-header"><span>${w} of ${n} watched</span><span>${pct}%</span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div></div>`
-+(bad?`<div class="ct-warn">⚠️ ${bad} title(s) ka naam "Loading…" save ho gaya hai. <button type="button" class="ct-link" data-a="showbad">Dikhao</button></div>`:'')+rail('Continue Watching',rec(m=>ctSt(m)==='watching',m=>m.updatedAt||m.addedAt))+rail('Recently Added',rec(()=>true,m=>m.addedAt))+rail('Recently Watched',rec(m=>ctSt(m)==='watched'&&m.watchedAt,m=>m.watchedAt))+rail('My Favorites',rec(m=>m.favorite,m=>m.updatedAt||m.addedAt))+rail('Watchlist',rec(m=>ctSt(m)==='watchlist',m=>m.addedAt))}
++ctDashTools()+ctGoalHtml()+ctHeatHtml()+(bad?`<div class="ct-warn">⚠️ ${bad} title(s) ka naam "Loading…" save ho gaya hai. <button type="button" class="ct-link" data-a="showbad">Dikhao</button></div>`:'')+rail('Continue Watching',rec(m=>ctSt(m)==='watching',m=>m.updatedAt||m.addedAt))+rail('Recently Added',rec(()=>true,m=>m.addedAt))+rail('Recently Watched',rec(m=>ctSt(m)==='watched'&&m.watchedAt,m=>m.watchedAt))+rail('My Favorites',rec(m=>m.favorite,m=>m.updatedAt||m.addedAt))+rail('Watchlist',rec(m=>ctSt(m)==='watchlist',m=>m.addedAt))}
 function ctRenderControls(){const n=trackerMovies.length,ctl=$('ctControls');if(ctl)ctl.hidden=!n;
 $$('#ctChips [data-f]').forEach(b=>{const on=b.dataset.f===trackerFilter;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});
 const gs=[...new Set(trackerMovies.flatMap(m=>m.genres||[]))].sort((a,b)=>a.localeCompare(b)),ys=[...new Set(trackerMovies.map(m=>m.year).filter(Boolean))].sort((a,b)=>b-a).map(String);
@@ -1993,13 +2043,21 @@ if(ind){
   ind.value=ctIndustry;
   ind.hidden=(ic.bollywood+ic.south+ic.hollywood+ic.other)===0;
 }
+const tgs=ctAllTags();if(ctTag){const f=tgs.find(t=>t.toLowerCase()===ctTag.toLowerCase());ctTag=f||''}fill('ctTag',tgs,'🏷️ Sab tags',ctTag);
+const dl=$('ctTagList');if(dl){const k=tgs.join('|');if(dl.dataset.k!==k){dl.innerHTML=tgs.map(t=>`<option value="${ctE(t)}"></option>`).join('');dl.dataset.k=k}}
 const so=$('trackerSort');if(so&&so.value!==trackerSort)so.value=trackerSort;
 const q=$('trackerSearch');if(q&&q.value!==trackerQuery&&document.activeElement!==q)q.value=trackerQuery;const cs=$('ctClearSearch');if(cs)cs.hidden=!trackerQuery}
-const ctFiltered=()=>trackerFilter!=='all'||ctGenre||ctYear||String(trackerQuery).trim();
+const ctFiltered=()=>trackerFilter!=='all'||ctGenre||ctYear||ctTag||String(trackerQuery).trim();
 function ctRenderList(){const el=$('trackerList');if(!el)return;const n=trackerMovies.length,cnt=$('ctCount');if(!n){el.innerHTML='';if(cnt)cnt.innerHTML='';return}
-const l=ctVisible();if(cnt)cnt.innerHTML=`<span>Showing ${Math.min(ctLimit,l.length)} of ${l.length}${l.length!==n?' (library '+n+')':''}</span>${ctFiltered()?'<button type="button" class="ct-link" data-a="reset">Reset filters</button>':''}`;
-if(!l.length){const q=String(trackerQuery||'').trim();el.innerHTML=`<div class="ct-empty"><div>${q?'🔍':'📭'}</div><h3>${q?'No matches for “'+ctE(q)+'”':'Nothing here yet'}</h3><p>${q?'Check the spelling or try a genre, year or platform.':'No titles match the current filters.'}</p><div class="ct-empty-act">${q?`<button type="button" class="btn btn-primary btn-sm" data-a="addq">＋ Add “${ctE(q)}”</button>`:''}<button type="button" class="btn btn-ghost btn-sm" data-a="reset">Reset filters</button></div></div>`;return}
-el.innerHTML=l.slice(0,ctLimit).map(ctCard).join('')+(l.length>ctLimit?`<div class="ct-morewrap"><button type="button" class="btn btn-secondary" data-a="more">Aur dikhao (${l.length-ctLimit} baaki)</button></div>`:'')}
+const l=ctVisible();if(cnt)cnt.innerHTML=ctCountHtml(Math.min(ctLimit,l.length),l.length,n);
+if(!l.length){if(ctIO)try{ctIO.disconnect()}catch(e){}const q=String(trackerQuery||'').trim();el.innerHTML=`<div class="ct-empty"><div>${q?'🔍':'📭'}</div><h3>${q?'No matches for “'+ctE(q)+'”':'Nothing here yet'}</h3><p>${q?'Check the spelling or try a genre, year or platform.':'No titles match the current filters.'}</p><div class="ct-empty-act">${q?`<button type="button" class="btn btn-primary btn-sm" data-a="addq">＋ Add “${ctE(q)}”</button>`:''}<button type="button" class="btn btn-ghost btn-sm" data-a="reset">Reset filters</button></div></div>`;return}
+el.innerHTML=l.slice(0,ctLimit).map(ctCard).join('')+(l.length>ctLimit?ctMoreHtml(l.length-ctLimit):'');ctObserveMore()}
+/* v39 lazy list: pehle CT_PAGE (40) cards, phir scroll pe (IntersectionObserver) ya 'Aur dikhao' se agle 40 - poori list dobara nahi banti */
+function ctCountHtml(shown,total,n){return`<span>Showing ${shown} of ${total}${total!==n?' (library '+n+')':''}</span>${ctFiltered()?'<button type="button" class="ct-link" data-a="reset">Reset filters</button>':''}`}
+function ctMoreHtml(rest){return`<div class="ct-morewrap"><button type="button" class="btn btn-secondary" data-a="more">Aur dikhao (${rest} baaki)</button></div>`}
+function ctObserveMore(){try{if(ctIO)ctIO.disconnect();const w=document.querySelector('#trackerList .ct-morewrap');if(!w||!('IntersectionObserver' in window))return;if(!ctIO)ctIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))ctRenderMore()},{rootMargin:'0px 0px 500px 0px'});ctIO.observe(w)}catch(e){}}
+function ctRenderMore(){const el=$('trackerList');if(!el)return;const w=el.querySelector('.ct-morewrap');if(!w)return;const l=ctVisible(),from=Math.min(ctLimit,l.length);ctLimit+=CT_PAGE;w.remove();
+el.insertAdjacentHTML('beforeend',l.slice(from,ctLimit).map(ctCard).join('')+(l.length>ctLimit?ctMoreHtml(l.length-ctLimit):''));const cnt=$('ctCount');if(cnt)cnt.innerHTML=ctCountHtml(Math.min(ctLimit,l.length),l.length,trackerMovies.length);ctObserveMore()}
 function updateTrackerStats(){ctRenderDash()}
 function renderTracker(){trackerMovies=trackerMovies.map(m=>m.status&&m.type?m:ctNormalize(m));ctRenderDash();ctRenderControls();ctRenderList()}
 /* ---- overlays ---- */
@@ -2007,32 +2065,37 @@ function ctShow(id){const o=$(id);o.classList.add('open');o.setAttribute('aria-h
 function ctHide(id){const o=$(id);o.classList.remove('open');o.setAttribute('aria-hidden','true');if(!document.querySelector('.ct-overlay.open')){document.body.classList.remove('ct-lock');if(ctFocus&&ctFocus.isConnected)try{ctFocus.focus()}catch(e){}}}
 function ctDrawDetail(m){const st=ctSt(m),u=ctUrl(m.backdrop)||ctUrl(m.poster),pg=ctProg(m);
 const castNames=(m.actors||[]).map(a=>String((a&&a.name)||a||'')).filter(Boolean).slice(0,8);
-const rows=[['Year',m.year],['Type',ctTy(m)],['Genre',(m.genres||[]).join(', ')],['Industry',({bollywood:'Bollywood',south:'South Indian',hollywood:'Hollywood',other:'Other'})[ctIndustryOf(m)]||''],['Language',m.language],['Runtime',m.runtime?ctDur(m.runtime):''],['Platform',m.platform],['Progress',pg?pg+(ctIsSer(m)?'':' (manual)'):''],['Added',ctDate(m.addedAt)],['Watched on',st==='watched'?ctDate(m.watchedAt):'']].filter(r=>r[1]);
+const rows=[['Year',m.year],['Type',ctTy(m)],['Genre',(m.genres||[]).join(', ')],['Industry',({bollywood:'Bollywood',south:'South Indian',hollywood:'Hollywood',other:'Other'})[ctIndustryOf(m)]||''],['Language',m.language],['Runtime',m.runtime?ctDur(m.runtime):''],['Platform',m.platform],['Progress',pg?pg+(ctIsSer(m)?'':' (manual)'):''],['Added',ctDate(m.addedAt)],['Watched on',st==='watched'?ctDate(m.watchedAt):''],['Kitni baar dekhi',ctRw(m).length?ctViews(m)+' baar (last: '+ctDate(Math.max.apply(null,ctRw(m).map(ctMs)))+')':'']].filter(r=>r[1]);
+const tgs=ctTags(m),tagBox=`<div class="ct-tagbox"><span class="ct-castlbl">Tags</span><div class="ct-tagchips">${tgs.map(t=>`<span class="ct-tagchip">#${ctE(t)}<button type="button" data-d="tagdel" data-tag="${ctE(t)}" aria-label="Tag hatao: ${ctE(t)}">✕</button></span>`).join('')}<span class="ct-tagadd"><input data-d="tagin" placeholder="Naya tag…" maxlength="30" aria-label="Naya tag" list="ctTagList" enterkeyhint="done"/><button type="button" data-d="tagadd" aria-label="Tag jodo">＋</button></span></div></div>`;
 $('ctDetailBody').innerHTML=`<div class="ct-dhead" style="--h:${ctHue(m.name)}">${u?`<img class="ct-hero-bg" src="${ctE(u)}" alt="" referrerpolicy="no-referrer">`:''}<button type="button" class="ct-x" data-d="close" aria-label="Close details">✕</button></div><div class="ct-dbody"><div class="ct-dtop"><div class="ct-dp">${ctPoster(m)}</div><div style="min-width:0"><h2 id="ctDetailTitle">${ctE(m.name)}</h2>${ctChip(m,'st')}</div></div>
 <div class="ct-drate">${m.myRating?`<b>★ ${m.myRating}</b>/10 your rating`:'Not rated yet'}</div>${window.cvEpHtml?cvEpHtml(m).replace(/data-a="ep/g,'data-d="ep'):''}${castNames.length?`<div class="ct-castbar"><span class="ct-castlbl">Cast</span><div class="ct-castchips">${castNames.map(n=>`<button type="button" class="ct-castchip" data-cast="${ctE(n)}" title="${ctE(n)} ki saari titles dekhein">${ctE(n)}</button>`).join('')}</div></div>`:''}
-<dl class="ct-dl">${rows.map(r=>`<dt>${r[0]}</dt><dd>${ctE(r[1])}</dd>`).join('')}</dl>
+${tagBox}<dl class="ct-dl">${rows.map(r=>`<dt>${r[0]}</dt><dd>${ctE(r[1])}</dd>`).join('')}</dl>
 ${m.description?`<h4 class="ct-h4">Overview (saved)</h4><div class="ct-note">${ctE(m.description)}</div>`:''}${m.notes?`<h4 class="ct-h4">My notes &amp; review</h4><div class="ct-note">${ctE(m.notes)}</div>`:''}
-<div class="ct-dact"><select data-d="status" aria-label="Watch status">${Object.keys(CT_STATUS).map(k=>`<option value="${k}"${k===st?' selected':''}>${CT_STATUS[k].l}</option>`).join('')}</select><button type="button" class="btn btn-ghost" data-d="fav" aria-pressed="${!!m.favorite}">${m.favorite?'★ Favorite':'☆ Favorite'}</button><button type="button" class="btn btn-secondary" data-d="edit">✎ Edit</button><button type="button" class="btn btn-danger" data-d="del">🗑 Delete</button></div></div>`}
+<div class="ct-dact"><select data-d="status" aria-label="Watch status">${Object.keys(CT_STATUS).map(k=>`<option value="${k}"${k===st?' selected':''}>${CT_STATUS[k].l}</option>`).join('')}</select>${st==='watched'?'<button type="button" class="btn btn-secondary" data-d="rewatch" title="Aaj phir se dekhi">🔁 Dobara dekhi</button>':''}<button type="button" class="btn btn-ghost" data-d="fav" aria-pressed="${!!m.favorite}">${m.favorite?'★ Favorite':'☆ Favorite'}</button><button type="button" class="btn btn-secondary" data-d="edit">✎ Edit</button><button type="button" class="btn btn-danger" data-d="del">🗑 Delete</button></div></div>`}
 function ctOpenDetail(id){const m=trackerMovies.find(x=>x.id===id);if(!m)return;ctDetailId=id;ctFocus=document.activeElement;ctDrawDetail(m);ctShow('ctDetail');$('ctDetail').querySelector('.ct-x').focus({preventScroll:true})}
 function ctRefreshDetail(id){if(ctDetailId===id&&$('ctDetail').classList.contains('open')){const m=trackerMovies.find(x=>x.id===id);if(m)ctDrawDetail(m)}}
 function ctOpenForm(id){const m=id?trackerMovies.find(x=>x.id===id):null;if(id&&!m)return;ctEditId=m?m.id:null;ctFocus=document.activeElement;const r=m||{},set=(k,v)=>{$('ctf-'+k).value=v==null?'':v};
 $('ctFormTitle').textContent=m?'Edit title':'Add movie';set('name',r.name);set('poster',r.poster);set('year',r.year);set('release',r.releaseDate||'');set('type',m?ctTy(r):'Movie');set('status',m?ctSt(r):'watchlist');set('myRating',r.myRating||0);$('ctf-favorite').checked=!!r.favorite;
-set('industry',(['bollywood','south','hollywood','other'].indexOf(r.industry)>-1)?r.industry:'');set('genres',(r.genres||[]).join(', '));set('actors',(r.actors||[]).map(a=>a&&a.name?a.name:String(a||'')).filter(Boolean).join(', '));set('language',r.language);set('platform',r.platform);set('runtime',r.runtime||'');set('season',r.season||'');set('episode',r.episode||'');set('progressMin',r.progressMin||'');set('addedAt',ctDay(r.addedAt||Date.now()));set('watchedAt',ctDay(r.watchedAt));set('notes',r.notes);
+set('industry',(['bollywood','south','hollywood','other'].indexOf(r.industry)>-1)?r.industry:'');set('genres',(r.genres||[]).join(', '));set('actors',(r.actors||[]).map(a=>a&&a.name?a.name:String(a||'')).filter(Boolean).join(', '));set('tags',ctTags(r).join(', '));ctTagSug();set('language',r.language);set('platform',r.platform);set('runtime',r.runtime||'');set('season',r.season||'');set('episode',r.episode||'');set('progressMin',r.progressMin||'');set('addedAt',ctDay(r.addedAt||Date.now()));set('watchedAt',ctDay(r.watchedAt));set('notes',r.notes);
 $('ctMore').open=!!m&&!!(r.genres&&r.genres.length||r.language||r.platform||r.runtime||r.season||r.episode||r.progressMin||r.notes||r.watchedAt);
 $('ctfErr').hidden=true;ctTypeUI();ctShow('ctForm');$('ctf-name').focus({preventScroll:true})}
 function ctTypeUI(){const s=['Series','Anime'].includes($('ctf-type').value);$$('#ctFormEl .ct-ser').forEach(e=>e.hidden=!s);$$('#ctFormEl .ct-mov').forEach(e=>e.hidden=s)}
 function ctReadForm(){const g=k=>$('ctf-'+k).value.trim(),err=[],rec={},now=Date.now();
 rec.name=g('name').replace(/\s+/g,' ');if(!rec.name)err.push('Title is required.');else if(rec.name.length>160)err.push('Title is too long (max 160 characters).');
-else if(trackerMovies.some(x=>x.id!==ctEditId&&x.name.toLowerCase()===rec.name.toLowerCase()))err.push('“'+rec.name+'” is already in your library.');
 const int=(k,lbl,lo,hi)=>{const v=g(k);if(!v)return 0;const n=Number(v);if(!Number.isInteger(n)||n<lo||n>hi){err.push(lbl+' must be a whole number from '+lo+' to '+hi+'.');return 0}return n};
-rec.year=int('year','Year',1888,new Date().getFullYear()+10)||null;rec.runtime=int('runtime','Runtime',1,1500);rec.season=int('season','Season',1,9999);rec.episode=int('episode','Episode',1,9999);rec.progressMin=int('progressMin','Minutes watched',1,100000);
+rec.year=int('year','Year',1888,new Date().getFullYear()+10)||null;
+/* v39 duplicate check: sirf tab roko jab naam AUR year dono same hon (dono khaali = same). Year alag ho to allow; ek ka year khaali ho to allow + halki warning */
+if(rec.name&&rec.name.length<=160){const nm=rec.name.toLowerCase(),yy=String(rec.year||''),same=trackerMovies.filter(x=>x.id!==ctEditId&&String(x.name||'').toLowerCase()===nm);
+if(same.some(x=>String(x.year||'')===yy))err.push('“'+rec.name+'”'+(yy?' ('+yy+')':'')+' pehle se library mein hai.'+(yy?'':' Alag movie hai to Release year bhar dein.'));
+else if(same.length&&(!yy||same.some(x=>!x.year)))rec._warn='Isi naam ki ek aur title pehle se hai — year bhar doge to dono alag pehchaan mein aayengi.'}
+rec.runtime=int('runtime','Runtime',1,1500);rec.season=int('season','Season',1,9999);rec.episode=int('episode','Episode',1,9999);rec.progressMin=int('progressMin','Minutes watched',1,100000);
 if(rec.progressMin&&rec.runtime&&rec.progressMin>rec.runtime)err.push('Minutes watched cannot exceed the runtime.');
 const pu=g('poster');if(pu&&!ctUrl(pu))err.push('Poster must be a link starting with http:// or https://.');rec.poster=pu;
 const rl=g('release');rec.releaseDate=(rl&&!isNaN(new Date(rl)))?rl:'';
 const _indEl=$('ctf-industry');rec.industry=(_indEl&&['bollywood','south','hollywood','other'].indexOf(_indEl.value)>-1)?_indEl.value:'';
 rec.type=$('ctf-type').value;rec.status=$('ctf-status').value;if(!CT_TYPES.includes(rec.type)||!CT_STATUS[rec.status])err.push('Choose a valid type and status.');
 rec.myRating=ctNum($('ctf-myRating').value,0,10);rec.favorite=$('ctf-favorite').checked;
-rec.genres=[...new Set(g('genres').split(',').map(x=>x.trim()).filter(Boolean))].slice(0,8);
+rec.genres=[...new Set(g('genres').split(',').map(x=>x.trim()).filter(Boolean))].slice(0,8);rec.tags=ctCleanTags(g('tags'));
 const _baseA=ctEditId?trackerMovies.find(x=>x.id===ctEditId):null,_oldA=(_baseA&&Array.isArray(_baseA.actors))?_baseA.actors:[];
 rec.actors=[...new Set(String(g('actors')||'').split(',').map(x=>x.trim().replace(/\s+/g,' ')).filter(Boolean))].slice(0,10).map(n=>{
   const o=_oldA.filter(a=>String((a&&a.name)||a||'').toLowerCase()===n.toLowerCase())[0];
@@ -2041,10 +2104,10 @@ rec.actors=[...new Set(String(g('actors')||'').split(',').map(x=>x.trim().replac
 const dt=(k,lbl,fut)=>{const v=g(k);if(!v)return 0;const t=new Date(v+'T12:00:00').getTime();if(isNaN(t)){err.push(lbl+' is not a valid date.');return 0}if(fut&&t>now+864e5){err.push(lbl+' cannot be in the future.');return 0}return t};
 rec.addedAt=dt('addedAt','Date added',false);const wd=dt('watchedAt','Date watched',true);rec.watchedAt=rec.status==='watched'?wd:null;rec._wd=wd;return{err,rec}}
 function ctSubmit(){const{err,rec}=ctReadForm(),box=$('ctfErr');if(err.length){box.innerHTML=err.map(e=>'<div>• '+ctE(e)+'</div>').join('');box.hidden=false;box.scrollIntoView({block:'nearest'});return}
-box.hidden=true;const now=Date.now(),base=ctEditId?trackerMovies.find(x=>x.id===ctEditId):null,wd=rec._wd;delete rec._wd;
+box.hidden=true;const now=Date.now(),base=ctEditId?trackerMovies.find(x=>x.id===ctEditId):null,wd=rec._wd,warn=rec._warn;delete rec._wd;delete rec._warn;
 rec.watched=rec.status==='watched';if(rec.watched&&!rec.watchedAt)rec.watchedAt=(base&&base.watchedAt)||now;if(!rec.addedAt)rec.addedAt=(base&&base.addedAt)||now;rec.updatedAt=now;
 let saved;if(base){Object.assign(base,rec);saved=base}else{saved=ctNormalize(Object.assign({},rec,{id:genId()}));trackerMovies.push(saved)}
-if(!saveTracker())return;const wasEdit=!!base;ctHide('ctForm');renderTracker();ctRefreshDetail(saved.id);showToast(wasEdit?'✅ Changes saved':'✅ Added “'+saved.name+'”')}
+if(!saveTracker())return;const wasEdit=!!base;ctHide('ctForm');renderTracker();ctRefreshDetail(saved.id);showToast((wasEdit?'✅ Changes saved':'✅ Added “'+saved.name+'”')+(warn?' · ℹ️ '+warn:''),warn?5000:2800)}
 /* ---- actions (names kept for existing callers such as Watch Today) ---- */
 function editTrackerMovie(id){ctOpenForm(id)}
 function trackerDetails(t){if(t&&t.id)ctOpenDetail(t.id)}
@@ -2058,7 +2121,7 @@ if(!await confirmDialog(to==='watched'?'Mark as watched?':'Mark as not watched?'
 const _snap=(typeof cvSnap==='function')?cvSnap([STORAGE.tracker]):null;
 v.forEach(m=>ctSetStatus(m,to==='watched'?'watched':'watchlist',true));saveTracker();renderTracker();
 if(_snap&&typeof cvUndoToast==='function')cvUndoToast('✅ '+v.length+' titles update hui',_snap,8000);else showToast('✅ '+v.length+' updated')}
-function ctReset(){ctLimit=CT_PAGE;trackerFilter='all';trackerQuery='';ctGenre='';ctYear='';ctActor='';ctIndustry='';const q=$('trackerSearch');if(q)q.value='';ctSavePrefs();renderTracker()}
+function ctReset(){ctLimit=CT_PAGE;trackerFilter='all';trackerQuery='';ctGenre='';ctYear='';ctActor='';ctIndustry='';ctTag='';const q=$('trackerSearch');if(q)q.value='';ctSavePrefs();renderTracker()}
 
 /* ===== Multi-select bulk actions ===== */
 var ctSelMode=false,ctSel=new Set();
@@ -2108,8 +2171,14 @@ if(t.dataset.ct==='add'){ctOpenForm();return}
 if(t.id==='ctClearSearch'){trackerQuery='';$('trackerSearch').value='';renderTracker();$('trackerSearch').focus();return}
 if(t.dataset.f){ctLimit=CT_PAGE;trackerFilter=t.dataset.f;ctSavePrefs();renderTracker();return}
 const a=t.dataset.a,id=idOf(t);if(a==='reset'){ctReset();return}
-if(a==='more'){ctLimit+=CT_PAGE;ctRenderList();return}
+if(a==='more'){ctRenderMore();return}
 if(a==='shuffle'){ctShuffle();return}
+if(a==='akpick'){if(typeof window.cvOpenPicker==='function')window.cvOpenPicker({src:'watchlist'});else ctShuffle();return}
+if(a==='yir'){ctOpenYir(new Date().getFullYear());return}
+if(a==='goal'){ctEditGoal();return}
+if(a==='heat'){ctHeatTap(t.dataset.hd);return}
+if(a==='tagf'){ctTag=t.dataset.tag||'';ctLimit=CT_PAGE;ctSavePrefs();renderTracker();try{$('ctControls').scrollIntoView({behavior:(window.cvSmooth?cvSmooth():'smooth')})}catch(x){}showToast('🏷️ #'+ctTag+' wali titles',2200);return}
+if(a==='bulk-tag'){ctSelTag();return}
 if(a==='selmode'){ctSelToggle();return}
 if(a==='selall'){ctSelAll();return}
 if(a==='selnone'){ctSel.clear();ctRenderList();ctRenderSelBar();return}
@@ -2123,18 +2192,89 @@ if(!id)return;const m=trackerMovies.find(x=>x.id===id);if(!m)return;
 if(a==='pick'){ctSelPick(id);return}
 if(a==='open')ctOpenDetail(id);else if(a==='fav')toggleTrackerFavorite(id);else if(a==='edit')ctOpenForm(id);else if(a==='del')deleteTrackerMovie(id);else if(a==='ep+')cvEpStep(m,1);else if(a==='ep-')cvEpStep(m,-1);else if(a==='start')ctSetStatus(m,'watching');else if(a==='done')ctSetStatus(m,'watched')});
 page.addEventListener('change',e=>{const t=e.target;if(t.dataset.a==='status'){const m=trackerMovies.find(x=>x.id===idOf(t));if(m)ctSetStatus(m,t.value);return}
-if(t.id==='trackerSort')trackerSort=t.value;else if(t.id==='ctGenre')ctGenre=t.value;else if(t.id==='ctYear')ctYear=t.value;else if(t.id==='ctActor')ctActor=t.value;else if(t.id==='ctIndustry')ctIndustry=t.value;else return;ctLimit=CT_PAGE;ctSavePrefs();renderTracker()});
+if(t.id==='trackerSort')trackerSort=t.value;else if(t.id==='ctGenre')ctGenre=t.value;else if(t.id==='ctYear')ctYear=t.value;else if(t.id==='ctActor')ctActor=t.value;else if(t.id==='ctIndustry')ctIndustry=t.value;else if(t.id==='ctTag')ctTag=t.value;else return;ctLimit=CT_PAGE;ctSavePrefs();renderTracker()});
 $('trackerSearch').addEventListener('input',e=>{clearTimeout(ctT);const v=e.target.value;$('ctClearSearch').hidden=!v;ctT=setTimeout(()=>{trackerQuery=v;ctLimit=CT_PAGE;renderTracker()},150)});
 $('markVisWatched')?.addEventListener('click',()=>ctBulk('watched'));$('markVisUnwatched')?.addEventListener('click',()=>ctBulk('unwatched'));
 $('ctDetail').addEventListener('click',e=>{
 const chip=e.target.closest('[data-cast]');
 if(chip){const nm=chip.getAttribute('data-cast');ctHide('ctDetail');ctActor=nm;ctGenre='';ctYear='';ctLimit=CT_PAGE;ctSavePrefs();if(typeof nav==='function')nav('tracker');renderTracker();try{showToast('🎭 '+nm+' ki titles',2400)}catch(x){};return}
-if(e.target.id==='ctDetail'){ctHide('ctDetail');return}const t=e.target.closest('[data-d]');if(!t)return;const m=trackerMovies.find(x=>x.id===ctDetailId);if(!m)return;const a=t.dataset.d;if(a==='close')ctHide('ctDetail');else if(a==='fav')toggleTrackerFavorite(m.id);else if(a==='edit')ctOpenForm(m.id);else if(a==='del')deleteTrackerMovie(m.id);else if(a==='ep+')cvEpStep(m,1);else if(a==='ep-')cvEpStep(m,-1)});
+if(e.target.id==='ctDetail'){ctHide('ctDetail');return}const t=e.target.closest('[data-d]');if(!t)return;const m=trackerMovies.find(x=>x.id===ctDetailId);if(!m)return;const a=t.dataset.d;if(a==='close')ctHide('ctDetail');else if(a==='fav')toggleTrackerFavorite(m.id);else if(a==='edit')ctOpenForm(m.id);else if(a==='del')deleteTrackerMovie(m.id);else if(a==='ep+')cvEpStep(m,1);else if(a==='ep-')cvEpStep(m,-1);
+else if(a==='rewatch')ctRewatch(m);else if(a==='tagdel')ctTagRemove(m,t.dataset.tag);else if(a==='tagadd'){const i=$('ctDetailBody').querySelector('[data-d="tagin"]');ctTagAdd(m,i?i.value:'')}});
+$('ctDetail').addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t&&t.dataset&&t.dataset.d==='tagin'){e.preventDefault();const m=trackerMovies.find(x=>x.id===ctDetailId);if(m)ctTagAdd(m,t.value)}});
+$('ctf-tags').addEventListener('input',ctTagSug);$('ctfTagSug').addEventListener('click',e=>{const b=e.target.closest('[data-sug]');if(!b)return;const i=$('ctf-tags'),cur=ctCleanTags(i.value);cur.push(b.dataset.sug);i.value=ctCleanTags(cur).join(', ');ctTagSug();i.focus({preventScroll:true})});
 $('ctDetail').addEventListener('change',e=>{if(e.target.dataset.d==='status'){const m=trackerMovies.find(x=>x.id===ctDetailId);if(m)ctSetStatus(m,e.target.value)}});
 $('ctFormEl').addEventListener('submit',e=>{e.preventDefault();ctSubmit()});$('ctf-type').addEventListener('change',ctTypeUI);
 $('ctfClose').addEventListener('click',()=>ctHide('ctForm'));$('ctfCancel').addEventListener('click',()=>ctHide('ctForm'));
 $('ctFab').addEventListener('click',()=>ctOpenForm());setTimeout(()=>{ctRepairTitles().catch(()=>{})},2500);
 document.addEventListener('keydown',ctOverlayKeys)}
+
+/* ===================== v39 tracker extras ===================== */
+function ctAllTags(){const c=new Map();trackerMovies.forEach(m=>ctTags(m).forEach(t=>{const k=String(t).toLowerCase();if(!c.has(k))c.set(k,String(t))}));return[...c.values()].sort((a,b)=>CT_COL.compare(a,b))}
+function ctTagSug(){const box=$('ctfTagSug'),i=$('ctf-tags');if(!box||!i)return;const have=new Set(ctCleanTags(i.value).map(t=>t.toLowerCase()));const s=ctAllTags().filter(t=>!have.has(t.toLowerCase())).slice(0,12);
+box.innerHTML=s.map(t=>`<button type="button" data-sug="${ctE(t)}" aria-label="Tag jodo: ${ctE(t)}">＋ ${ctE(t)}</button>`).join('')}
+function ctTagAdd(m,v){const add=ctCleanTags(v);if(!add.length){showToast('Tag ka naam likho');return}m.tags=ctCleanTags(ctTags(m).concat(add));m.updatedAt=Date.now();if(!saveTracker())return;renderTracker();ctRefreshDetail(m.id);showToast('🏷️ '+add.map(t=>'#'+t).join(' ')+' jud gaya',2000);
+setTimeout(()=>{const i=document.querySelector('#ctDetailBody [data-d="tagin"]');if(i)try{i.focus({preventScroll:true})}catch(e){}},0)}
+function ctTagRemove(m,tag){const before=ctTags(m).length;m.tags=ctTags(m).filter(t=>t!==tag);if(m.tags.length===before)return;m.updatedAt=Date.now();if(!saveTracker())return;renderTracker();ctRefreshDetail(m.id);showToast('#'+tag+' hata diya',2000)}
+function ctRewatch(m){if(ctSt(m)!=='watched')return;const s=(typeof cvSnap==='function')?cvSnap([STORAGE.tracker]):null;if(typeof cvHaptic==='function')cvHaptic(12);
+m.rewatches=ctRw(m).concat(Date.now());m.updatedAt=Date.now();if(!saveTracker())return;renderTracker();ctRefreshDetail(m.id);const msg='🔁 '+m.name+' — '+ctViews(m)+' baar dekhi';
+if(s&&typeof cvUndoToast==='function')cvUndoToast(msg,s,6000);else showToast(msg)}
+/* chhota input sheet (v24 cvSheet reuse), na mile to browser prompt */
+function ctAsk(o){return new Promise(res=>{if(typeof window.cvSheet!=='function'){const v=window.prompt(o.title,o.value||'');res(v==null?null:v);return}
+let done=false;const s=window.cvSheet({title:o.title,onClose:()=>{if(!done){done=true;res(null)}}});
+s.body.innerHTML=(o.note?`<p class="cv-note" style="margin:0 0 10px">${ctE(o.note)}</p>`:'')+`<input class="cv-input ct-askin" ${o.num?'type="number" inputmode="numeric" min="0" max="2000"':'maxlength="120"'} placeholder="${ctE(o.ph||'')}" value="${ctE(o.value==null?'':o.value)}" ${o.list?'list="ctTagList"':''} enterkeyhint="done" aria-label="${ctE(o.title)}"/>`
++(o.chips&&o.chips.length?`<div class="cv-chiprow" style="margin-top:10px">${o.chips.map(c=>`<button type="button" class="chip" data-chip="${ctE(c)}">${ctE(c)}</button>`).join('')}</div>`:'')
++`<div class="cv-ak-btns"><button type="button" class="btn btn-secondary" data-x>Cancel</button><button type="button" class="btn btn-primary" data-ok>${ctE(o.ok||'Save')}</button></div>`;
+const inp=s.body.querySelector('.ct-askin');setTimeout(()=>{try{inp.focus()}catch(e){}},60);
+const ok=()=>{const v=inp.value;done=true;s.close();res(v)};
+s.body.addEventListener('click',e=>{const c=e.target.closest('[data-chip]');if(c){inp.value=c.dataset.chip;try{inp.focus()}catch(x){}return}if(e.target.closest('[data-ok]'))ok()});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ok()}})})}
+async function ctSelTag(){const ids=[...ctSel];if(!ids.length){showToast('Pehle kuch titles select karein');return}
+const v=await ctAsk({title:'🏷️ Tag lagao',note:ids.length+' selected titles par ye tag lag jaayega (comma se ek se zyada).',ph:'jaise: Weekend, Family',chips:ctAllTags().slice(0,12),ok:'Lagao',list:true});if(v==null)return;
+const tg=ctCleanTags(v);if(!tg.length){showToast('Tag ka naam likho');return}const items=trackerMovies.filter(m=>ids.includes(m.id));if(!items.length)return;
+const s=(typeof cvSnap==='function')?cvSnap([STORAGE.tracker]):null;items.forEach(m=>{m.tags=ctCleanTags(ctTags(m).concat(tg));m.updatedAt=Date.now()});if(!saveTracker())return;
+ctSel.clear();ctSelMode=false;renderTracker();ctRenderSelBar();const msg='🏷️ '+items.length+' titles par '+tg.map(t=>'#'+t).join(' ')+' laga';
+if(s&&typeof cvUndoToast==='function')cvUndoToast(msg,s,8000);else showToast(msg)}
+/* ---- dashboard: tools, goal, heatmap ---- */
+function ctDashTools(){const wl=trackerMovies.some(m=>ctSt(m)==='watchlist'),ev=trackerMovies.some(m=>ctEvents(m).length);if(!wl&&!ev)return'';
+return`<div class="ct-dtools">${wl?'<button type="button" class="btn btn-secondary" data-a="akpick">🎯 Aaj kya dekhoon?</button>':''}${ev?'<button type="button" class="btn btn-secondary" data-a="yir">📊 Year in Review</button>':''}</div>`}
+function ctGoalDone(y){return trackerMovies.filter(m=>ctSt(m)==='watched'&&m.watchedAt&&new Date(ctMs(m.watchedAt)).getFullYear()===y).length}
+function ctGoalHtml(){const y=new Date().getFullYear(),g=ctGoalGet(y),done=ctGoalDone(y);
+if(!g)return`<div class="ct-goal off"><span>🎯 ${y} ke liye koi goal? Bilkul optional hai.</span><button type="button" class="ct-link" data-a="goal">Goal rakho</button></div>`;
+const pct=Math.min(100,Math.round(done/g*100)),msg=done>=g?'🎉 Goal poora! Ab jo bhi dekho, sab bonus hai.':done?'Apni speed se dekhte raho — koi jaldi nahi 🙂':'Shuruaat kabhi bhi ho sakti hai 🙂';
+return`<div class="ct-goal"><div class="ct-goal-h"><b>🎯 ${y} goal: ${done} / ${g}</b><button type="button" class="ct-link" data-a="goal" aria-label="Goal badlo">✎ Badlo</button></div><div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${g}" aria-valuenow="${Math.min(done,g)}"><div class="progress-fill" style="width:${pct}%"></div></div><small>${msg}</small></div>`}
+async function ctEditGoal(){const y=new Date().getFullYear(),cur=ctGoalGet(y);
+const v=await ctAsk({title:'🎯 '+y+' ka goal',note:'Is saal kitni movies/titles dekhna chahte ho? Sirf mazay ke liye — khaali ya 0 rakho to goal hat jaayega.',ph:'jaise 50',value:cur||'',num:true,ok:'Save'});if(v==null)return;
+const n=Math.floor(Number(String(v).trim()||0));if(!isFinite(n)||n<0||n>2000){showToast('0 se 2000 ke beech number likho');return}ctGoalSet(y,n);ctRenderDash();showToast(n?'🎯 Goal set: '+n+' titles':'Goal hata diya',2200)}
+function ctHeatHtml(){const today=new Date();today.setHours(0,0,0,0);const start=new Date(today);start.setDate(start.getDate()-364);const t0=start.getTime(),t1=today.getTime()+864e5;
+const map={};trackerMovies.forEach(m=>ctEvents(m).forEach(t=>{if(t<t0||t>=t1)return;const k=cvLocalDate(t);(map[k]=map[k]||[]).push(m.name)}));ctHeat=map;
+const ks=Object.keys(map);if(!ks.length)return'';let cells='',total=0;for(let i=0;i<start.getDay();i++)cells+='<i class="ct-hc pad" aria-hidden="true"></i>';
+const d=new Date(start),tk=cvLocalDate(today);for(let i=0;i<365;i++){const k=cvLocalDate(d),n=(map[k]||[]).length;total+=n;cells+=`<i class="ct-hc l${n>=4?4:n}${k===tk?' today':''}" data-a="heat" data-hd="${k}" title="${ctE(ctDate(d.getTime())+' · '+n)}"></i>`;d.setDate(d.getDate()+1)}
+return`<section class="ct-heat" aria-label="Pichhle 365 din ki watch activity"><div class="ct-heat-h"><b>📅 Pichhle 365 din</b><small>${total} baar dekha · ${ks.length} din</small></div><div class="ct-hscroll"><div class="ct-hgrid">${cells}</div></div><div class="ct-hleg">Kam <i class="ct-hc"></i><i class="ct-hc l1"></i><i class="ct-hc l2"></i><i class="ct-hc l3"></i><i class="ct-hc l4"></i> Zyada · box tap karo</div></section>`}
+function ctHeatTap(k){if(!k)return;const L=ctHeat[k]||[],p=k.split('-').map(Number),lbl=ctDate(new Date(p[0],p[1]-1,p[2]).getTime());
+showToast(L.length?'📅 '+lbl+': '+L.slice(0,5).join(', ')+(L.length>5?' +'+(L.length-5)+' aur':''):'📅 '+lbl+': kuch nahi dekha',L.length?4200:2200)}
+/* ---- Year in Review ---- */
+function ctYears(){const s=new Set();trackerMovies.forEach(m=>ctEvents(m).forEach(t=>s.add(new Date(t).getFullYear())));return[...s].sort((a,b)=>b-a)}
+function ctYirData(y){const ev=[];let re=0;trackerMovies.forEach(m=>{const w=ctSt(m)==='watched'?ctMs(m.watchedAt):0;if(w&&new Date(w).getFullYear()===y)ev.push({m,mo:new Date(w).getMonth()});ctRw(m).forEach(t=>{t=ctMs(t);if(t&&new Date(t).getFullYear()===y){ev.push({m,mo:new Date(t).getMonth()});re++}})});
+if(!ev.length)return null;const uniq=[...new Set(ev.map(e=>e.m))];
+const cnt=a=>{const c=new Map();a.forEach(k=>{if(k)c.set(k,(c.get(k)||0)+1)});return[...c.entries()].sort((a,b)=>b[1]-a[1]||CT_COL.compare(a[0],b[0]))};
+const mins=ev.reduce((a,e)=>a+(!ctIsSer(e.m)&&e.m.runtime>0?e.m.runtime:0),0);
+const months=Array(12).fill(0);ev.forEach(e=>months[e.mo]++);const bm=months.indexOf(Math.max.apply(null,months));
+const best=uniq.filter(m=>m.myRating>0).sort((a,b)=>b.myRating-a.myRating||(ctMs(b.watchedAt)-ctMs(a.watchedAt)))[0]||null;
+return{total:ev.length,re,uniq:uniq.length,mins,genres:cnt(uniq.flatMap(m=>m.genres||[])).slice(0,3),actors:cnt(uniq.flatMap(m=>(m.actors||[]).map(a=>String((a&&a.name)||a||'').trim()))).slice(0,3),ind:cnt(uniq.map(m=>ctIndustryOf(m)||'unknown')),best,months,bm}}
+function ctYirHtml(y,ys){const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],IND={bollywood:'Bollywood',south:'South Indian',hollywood:'Hollywood',other:'Other languages',unknown:'Pata nahi'};
+const chips=ys.length>1?`<div class="cv-chiprow" role="group" aria-label="Saal chuno">${ys.map(x=>`<button type="button" class="chip${x===y?' active':''}" data-yr="${x}" aria-pressed="${x===y}">${x}</button>`).join('')}</div>`:'';
+const d=ctYirData(y);if(!d)return chips+'<p class="cv-note">Is saal ka koi watched data nahi mila.</p>';
+const big=(v,l)=>`<div class="ct-stat"><b>${ctE(v)}</b><span>${l}</span></div>`,hrs=Math.round(d.mins/6)/10;
+const rows=(arr,tot,lab)=>arr.map(r=>`<div class="ct-yir-row"><span>${ctE(lab?lab(r[0]):r[0])}</span><b>${r[1]}</b><div class="ct-yir-bar"><i style="width:${Math.max(4,Math.round(r[1]/tot*100))}%"></i></div></div>`).join('');
+const sec=(t,b)=>b?`<section class="ct-yir-sec"><h4>${t}</h4>${b}</section>`:'';const mx=Math.max.apply(null,d.months)||1;
+return chips+`<h3 style="margin-top:12px;font-family:Georgia,'Times New Roman',serif;font-weight:500">🎬 Aapka ${y}</h3><div class="ct-yir-stats">${big(d.total,'Total dekhi')}${hrs?big(hrs,'Ghante (movies)'):''}${big(d.uniq,'Alag titles')}${d.re?big(d.re,'Dobara dekhi'):''}</div>`
++(d.best?sec('⭐ Sabse pasand (meri rating)',`<button type="button" class="ct-yir-best" data-yopen="${ctE(d.best.id)}"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${ctE(d.best.name)}${d.best.year?' ('+ctE(d.best.year)+')':''}</span><b>★ ${d.best.myRating}/10</b></button>`):'')
++sec('🎭 Top genres',rows(d.genres,d.uniq))+sec('🌟 Top actors',rows(d.actors,d.uniq))+sec('🌏 Industry split',d.ind.length>1||(d.ind[0]&&d.ind[0][0]!=='unknown')?rows(d.ind,d.uniq,k=>IND[k]||k):'')
++sec('📆 Sabse busy mahina',`<div class="ct-yir-row"><span>${MON[d.bm]} ${y}</span><b>${d.months[d.bm]} baar</b></div><div class="ct-yir-mon" aria-hidden="true">${d.months.map((n,i)=>`<div class="${i===d.bm?'on':''}"><i style="height:${Math.round(n/mx*70)}%"></i>${MON[i].charAt(0)}</div>`).join('')}</div>`)}
+function ctOpenYir(y){const ys=ctYears();if(!ys.length){showToast('Abhi koi watched data nahi hai');return}if(!ys.includes(y))y=ys[0];
+if(typeof window.cvSheet!=='function'){showToast('Year in Review abhi khul nahi paaya');return}
+const s=window.cvSheet({title:'📊 Year in Review',id:'ctYir'}),paint=yr=>{s.body.innerHTML=ctYirHtml(yr,ys)};paint(y);
+s.body.addEventListener('click',e=>{const b=e.target.closest('[data-yr]');if(b){paint(+b.dataset.yr);return}const o=e.target.closest('[data-yopen]');if(o){s.close();ctOpenDetail(o.dataset.yopen)}})}
 
 function infoDialog(title,msg){return new Promise(res=>{const ov=$('confirmModal'),ok=$('confirmOk'),cn=$('confirmCancel'),old=ok.textContent;$('confirmTitle').textContent=title;$('confirmMsg').textContent=msg;cn.style.display='none';ok.textContent='OK';ov.classList.add('show');const done=()=>{ov.classList.remove('show');cn.style.display='';ok.textContent=old;ok.onclick=null;ov.onclick=null;res()};ok.onclick=done;ov.onclick=e=>{if(e.target===ov)done()}})}
 async function ctAddFromModal(m){const name=String(m.title||'').trim();if(!name||name==='Loading…'){showToast('⏳ Movie details abhi load nahi hui');return}
@@ -4082,7 +4222,8 @@ html[data-design] .cv-set-card>h4{font-size:var(--fs-md);text-transform:none;let
     var c=fresh[Math.floor(Math.random()*fresh.length)];ak.seen.push(c.src+':'+c.id);ak.last=c;return {c:c,n:l.length,loose:p.loose};
   }
   function seg(name,opts,val){return '<div class="cv-seg" role="radiogroup" data-seg="'+name+'">'+opts.map(function(o){return '<button type="button" role="radio" data-v="'+o[0]+'" aria-checked="'+(o[0]===val)+'" class="'+(o[0]===val?'active':'')+'">'+E(o[1])+'</button>'}).join('')+'</div>'}
-  window.cvOpenPicker=function(){
+  window.cvOpenPicker=function(o){
+    if(o&&typeof o==='object'&&['watchlist','tracker','all'].indexOf(o.src)>-1){ak.src=o.src;ak.seen=[];ak.last=null}
     var s=sheet({title:'🎯 Aaj kya dekhein?',id:'cvPicker'});
     function paintRes(res){
       var box=s.body.querySelector('.cv-ak-res');if(!box)return;
