@@ -1032,7 +1032,7 @@ html[data-design="v2"] .tracker-page-title{letter-spacing:-.03em}
 </div>
 <header class="app-header">
 <button class="icon-btn menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
-<div class="logo" onclick="nav('home')" role="button" tabindex="0">Cine<span>Verse</span></div>
+<div class="logo" onclick="nav('tracker')" role="button" tabindex="0">Cine<span>Verse</span></div>
 <div class="search-wrap"><span class="s-icon">⌕</span><input type="search" id="globalSearch" placeholder="Search" autocomplete="off" aria-label="Movies ya actors search karein" enterkeyhint="search"/></div>
 <div class="header-actions">
 <button class="icon-btn" onclick="cvOpenTool('')" aria-label="Tools aur apps" title="Tools & Apps">🧰</button>
@@ -1042,7 +1042,8 @@ html[data-design="v2"] .tracker-page-title{letter-spacing:-.03em}
 </header>
 <nav class="sidebar" id="sidebar">
 <div class="sidebar-brand">Cine<span>Verse</span></div>
-<button class="nav-item active" data-page="home"><span class="nav-icon">🏠</span> Home</button>
+<button class="nav-item active" data-page="tracker"><span class="nav-icon">📋</span> My Tracker</button>
+<button class="nav-item" data-page="home"><span class="nav-icon">🏠</span> Home</button>
 <button class="nav-item" data-page="search"><span class="nav-icon">🔍</span> Search</button>
 <button class="nav-item" data-page="movies"><span class="nav-icon">🎬</span> Movies</button>
 <button class="nav-item" data-page="bollywood"><span class="nav-icon">🇮🇳</span> Bollywood</button>
@@ -1053,7 +1054,6 @@ html[data-design="v2"] .tracker-page-title{letter-spacing:-.03em}
 <button class="nav-item" data-page="watchlist"><span class="nav-icon">❤️</span> Watchlist</button>
 <button class="nav-item" data-page="favorites"><span class="nav-icon">🌟</span> Favorites</button>
 <button class="nav-item" data-page="lists"><span class="nav-icon">📚</span> Lists</button>
-<button class="nav-item" data-page="tracker"><span class="nav-icon">📋</span> My Tracker</button>
 <button class="nav-item" data-page="calendar"><span class="nav-icon">📅</span> Calendar</button>
 <button class="nav-item" data-page="timeline"><span class="nav-icon">📜</span> Timeline</button>
 <button class="nav-item" data-page="profile"><span class="nav-icon">📊</span> Stats</button>
@@ -1061,15 +1061,15 @@ html[data-design="v2"] .tracker-page-title{letter-spacing:-.03em}
 <button class="nav-item" data-page="settings"><span class="nav-icon">⚙️</span> Settings</button>
 </nav>
 <nav class="bottom-nav">
-<button class="nav-item active" data-page="home"><span class="nav-icon">🏠</span> Home</button>
-<button class="nav-item" data-page="search"><span class="nav-icon">🔍</span> Search</button>
-<button class="nav-item" data-page="watchlist"><span class="nav-icon">❤️</span> List</button>
-<button class="nav-item" data-page="tv"><span class="nav-icon">📺</span> TV</button>
-<button class="nav-item" data-page="tracker"><span class="nav-icon">📋</span> Track</button>
-<button class="nav-item" data-page="profile"><span class="nav-icon">📊</span> Stats</button>
+<button class="nav-item active" data-page="tracker"><span class="nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span> My Tracker</button>
+<button class="nav-item" data-page="home"><span class="nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg></span> Home</button>
+<button class="nav-item" data-page="search"><span class="nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4"/></svg></span> Search</button>
+<button class="nav-item" data-page="watchlist"><span class="nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span> List</button>
+<button class="nav-item" data-page="tv"><span class="nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3zM8 3l4 4 4-4"/></svg></span> TV</button>
+<button class="nav-item" data-page="profile"><span class="nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span> Stats</button>
 </nav>
 
-<main id="page-home" class="page active">
+<main id="page-home" class="page">
 <section class="hero" id="heroSection"></section>
 <button type="button" class="cv-ak-cta" id="cvPickerBtn" onclick="cvOpenPicker()"><span class="i" aria-hidden="true">🎯</span><span class="t"><b>Aaj kya dekhein?</b><small>Mood, time aur source chuniye — hum ek pick denge</small></span><span class="go" aria-hidden="true">Chuniye ›</span></button>
 <div id="homeStatsStrip"></div>
@@ -1206,11 +1206,11 @@ html[data-design="v2"] .tracker-page-title{letter-spacing:-.03em}
 <h2 class="section-title">🌟 Favorites</h2>
 <div id="favList"></div>
 </main>
-<main id="page-tracker" class="page">
+<main id="page-tracker" class="page active">
 <div class="ct-head"><div><h1 class="tracker-page-title">My Tracker</h1><p class="tracker-subtitle">Your personal library · saved on this device</p></div><button type="button" class="btn btn-primary" data-ct="add">＋ Add</button></div>
 <div id="ctDash"></div>
 <div class="ct-quick"><input type="text" id="trackerInput" placeholder="Quick add — type a title" autocomplete="off" maxlength="160" enterkeyhint="done"/><button type="button" class="btn btn-secondary" id="trackerAddBtn">Add</button></div>
-<details class="ct-tools"><summary>⚙ More tools · bulk add, export &amp; import</summary>
+<details class="ct-tools"><summary>Bulk add, export aur import</summary>
 <div class="tracker-add"><h3>Bulk add (one per line)</h3>
 <textarea id="trackerBulk" placeholder="Interstellar
 3 Idiots
@@ -4494,5 +4494,11 @@ html[data-design] .cv-set-card>h4{font-size:var(--fs-md);text-transform:none;let
   });
 })();
 </script>
+<style id="cvTrackerFirst">
+html[data-design] .bottom-nav .nav-item[data-page="tracker"]{flex:1.7;font-size:.72rem;font-weight:700;border-radius:14px;margin-right:4px;border:1px solid rgba(255,47,66,.45);background:rgba(255,47,66,.1)!important}
+html[data-design] .bottom-nav .nav-item[data-page="tracker"].active{background:#d91f32!important;color:#fff;border-color:transparent}
+html[data-design] .bottom-nav .nav-item .nav-icon{display:flex;justify-content:center}
+html[data-design] .sidebar .nav-item[data-page="tracker"]{font-weight:700;margin-bottom:8px;border:1px solid rgba(255,47,66,.4)}
+</style>
 </body>
 </html>
