@@ -1162,7 +1162,7 @@ html[data-design="v2"] .tracker-page-title{letter-spacing:-.03em}
     <button type="button" class="btn btn-secondary btn-sm" id="tvGardenSaveFavBtn">💾 Save link</button>
   </div>
   <div style="position:relative;width:100%;height:clamp(420px,72vh,760px);border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#111">
-    <iframe id="tvGardenFrame" title="TV Garden India channels" src="https://tvgarden.world/in" loading="lazy" allow="fullscreen; autoplay; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" style="display:block;width:100%;height:100%;border:0;background:#111"></iframe>
+    <iframe id="tvGardenFrame" title="TV Garden India channels" data-src="https://tvgarden.world/in" loading="lazy" allow="fullscreen; autoplay; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" style="display:block;width:100%;height:100%;border:0;background:#111"></iframe>
   </div>
   <p style="font-size:.78rem;color:var(--muted);line-height:1.5;margin:9px 2px 0">Agar player yahan load na ho, TV Garden ki embedding restriction ho sakti hai. “Open Website” par tap karein. Aapka favorites link is device ke browser storage mein save hota hai.</p>
 </section>
@@ -4752,6 +4752,78 @@ document.addEventListener('DOMContentLoaded',function(){
   ov.onclick=function(e){if(e.target===ov||e.target.closest('.ct-x2'))close()};
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   sq('A–Z','Movies A se Z',function(){letter='';inp.blur();draw();ov.classList.add('open');document.body.classList.add('ct-lock')});
+});
+</script>
+<style id="cvSmooth40">
+@media(max-width:767px){
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-design] .bottom-nav,html[data-design] .app-header{background:var(--bg)!important}
+#page-tracker .ct-head{margin-bottom:0}
+#page-tracker .ct-head p{display:none}
+#page-tracker #ctDash .ct-hero{padding:0;min-height:0;border-radius:20px}
+#page-tracker #ctDash .ct-hero>*{padding:16px;min-height:0}
+#page-tracker #ctDash .ct-hero h2,#page-tracker #ctDash .ct-hero h3{font-size:1.45rem;margin:4px 0}
+#page-tracker #ctDash .ct-hero button{min-height:40px;padding:8px 12px;font-size:.84rem;border-radius:12px;box-shadow:none}
+#page-tracker #ctDash .ct-stat{flex-basis:88px;padding:10px 6px}
+html[data-design] .ct-fab{width:50px;height:50px}}
+.cv-as-row{content-visibility:auto;contain-intrinsic-size:auto 45px}
+#cvFind>button:active,.cv-kb button:active,.cv-sq:active{transform:scale(.95)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+<style id="cvTV">
+#page-tv .cv-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin-bottom:12px;border-radius:16px;background:var(--card);border:1px solid var(--border)}
+.cv-seg button{min-height:44px;border-radius:12px;font-weight:700}
+#page-tv .on{background:#d91f32;color:#fff}
+#page-tv:not(.cv-live) .tv-garden-panel,#page-tv:not(.cv-mine) .tv-channel-organizer{display:none!important}
+#page-tv.cv-mine>:not(.tv-channel-organizer):not(.cv-seg):not(.section-title):not(style){display:none!important}
+#page-tv.cv-live>:not(.tv-garden-panel):not(.cv-seg):not(.section-title){display:none!important}
+#cvTvQ{width:100%;min-height:48px;padding:0 16px;border-radius:14px;background:var(--card);border:1px solid var(--border)}
+.cv-tvf{display:flex;gap:8px;margin:10px 0 14px}
+.cv-tvf button{padding:8px 16px;border-radius:99px;border:1px solid var(--border);background:var(--card);font-size:.84rem}
+#tvScheduleList,#nowPlayingList{display:flex;flex-direction:column;gap:10px}
+#page-tv .tv-card{margin:0;padding:14px;border-radius:18px}
+#page-tv .tv-card.cv-hide{display:none}
+.cv-acts{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.cv-acts button{min-height:36px;min-width:44px;padding:0 12px;border-radius:10px;border:1px solid var(--border);font-size:.82rem}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var page=$('page-tv'),panel=page&&page.querySelector('.tv-garden-panel'),list=$('tvScheduleList'),now=$('nowPlayingList');
+  if(!panel||!list||!now)return;
+  var KEY='cv_tv_favs',mode='all',favs=[];try{favs=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+  function el(tag,cls,text){var x=document.createElement(tag);if(cls)x.className=cls;if(text)x.textContent=text;if(tag==='button')x.type='button';return x}
+  var seg=el('div','cv-seg'),bar=el('div'),q=el('input'),chips=el('div','cv-tvf');
+  q.id='cvTvQ';q.type='search';q.placeholder='Channel ya show search karein';q.setAttribute('aria-label',q.placeholder);
+  ['📅 Guide','▶ Live TV','★ My Channels'].forEach(function(t,i){var b=el('button',i?'':'on',t);b.onclick=function(){
+    page.classList.toggle('cv-live',i===1);page.classList.toggle('cv-mine',i===2);[].forEach.call(seg.children,function(c){c.classList.toggle('on',c===b)});
+    var f=$('tvGardenFrame');if(i===1&&f&&!f.getAttribute('src'))f.src=f.dataset.src};seg.appendChild(b)});
+  [['all','Sab'],['fav','★ Favorite'],['live','● Live']].forEach(function(m){var b=el('button',m[0]===mode?'on':'',m[1]);b.onclick=function(){mode=m[0];[].forEach.call(chips.children,function(c){c.classList.toggle('on',c===b)});apply()};chips.appendChild(b)});
+  bar.append(q,chips);panel.before(seg,bar);
+  var empty=el('div','empty-state','Is filter mein kuch nahi mila');empty.hidden=true;list.after(empty);
+  function info(c){var a=c.querySelector('strong'),d=c.querySelector('strong+div'),guide=c.hasAttribute('data-open');return{guide:guide,title:a?a.textContent:'',channel:guide?(a?a.textContent:''):(d?d.textContent.split('·')[0].trim():'')}}
+  function apply(){
+    var needle=q.value.trim().toLowerCase(),shown=0,total=0;
+    page.querySelectorAll('#tvScheduleList .tv-card,#nowPlayingList .tv-card').forEach(function(c){
+      var x=info(c);if(c.querySelector('.btn')){c.classList.toggle('cv-hide',!!needle||mode!=='all');return}if(!x.channel)return;total++;
+      var fav=favs.indexOf(x.channel)>-1,ok=(!needle||(x.title+' '+x.channel).toLowerCase().indexOf(needle)>-1)&&(mode!=='fav'||fav)&&(mode!=='live'||c.classList.contains('live'));
+      c.classList.toggle('cv-hide',!ok);c.style.order=fav?-1:0;if(ok)shown++;
+      var st=c.querySelector('.cv-star');if(st){st.textContent=fav?'★ Favorite':'☆ Favorite';st.setAttribute('aria-pressed',fav)}
+    });
+    empty.hidden=!total||shown>0;
+  }
+  function decorate(){
+    page.querySelectorAll('#tvScheduleList .tv-card,#nowPlayingList .tv-card').forEach(function(c){
+      var x=info(c);if(!x.channel||c.querySelector('.cv-acts,.btn'))return;
+      var row=el('div','cv-acts'),star=el('button','cv-star');
+      star.onclick=function(e){e.stopPropagation();var i=favs.indexOf(x.channel);if(i>-1)favs.splice(i,1);else favs.push(x.channel);try{localStorage.setItem(KEY,JSON.stringify(favs))}catch(err){}apply()};
+      row.appendChild(star);
+      if(!x.guide){var add=el('button','','＋ My Tracker');add.onclick=function(e){e.stopPropagation();if(addTrackerMovie(x.title)){showToast('Added!');renderTracker()}};row.appendChild(add)}
+      c.appendChild(row);
+    });
+    apply();
+  }
+  var mo=new MutationObserver(decorate);mo.observe(list,{childList:true});mo.observe(now,{childList:true});
+  q.addEventListener('input',apply);decorate();
 });
 </script>
 </body>
